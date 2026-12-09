@@ -1,2 +1,20 @@
 # app-ihc
-Aplicativo da cadeira IHC
+
+Projeto Final de IHC
+
+## Descrição
+
+O Projeto Final de IHC consiste no planejamento, design, prototipação, desenvolvimento e avaliação de um aplicativo mobile colaborativo para a comunidade acadêmica da UEMA, contemplando as plataformas Android e iOS.
+
+As equipes deverão aplicar os conceitos estudados na disciplina, especialmente os critérios de usabilidade da ISO 9241-11, as heurísticas de Nielsen, a acessibilidade, a comunicabilidade, a sociabilidade e a interação em sistemas colaborativos.
+
+O projeto deverá incluir o levantamento de requisitos, a definição da arquitetura, a prototipação no Figma, a implementação do aplicativo e a avaliação da qualidade de uso.
+
+A entrega deverá contemplar o artigo científico no formato SBC, o protótipo navegável, o código-fonte e os resultados da avaliação.
+
+## Grupo
+
+DELMA DA CONCEIÇÃO RODRIGUES
+FRANCISCO SOARES FONSECA
+LUCIANA CINTHIA PINHEIRO PEREIRA
+LUCAS ALVES DE SOUSA
