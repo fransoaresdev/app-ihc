@@ -1,20 +1,22 @@
 # Checklist do Projeto Final de IHC
 
-Aplicativo mobile colaborativo para a comunidade acadêmica da UEMA, com foco em Android e iOS. Marque cada item quando o resultado estiver registrado no repositório ou vinculado à documentação final.
+Protótipo mobile colaborativo para alunos e professores da UEMA. A entrega final é o protótipo de alta fidelidade no Figma, com dados estáticos e navegação interativa. Marque cada item quando o resultado estiver registrado no repositório ou vinculado à documentação final.
 
 **Prazo de entrega conforme o README:** 12/12/2026 às 23h59.
 
 ## 01 Levantamento de necessidades
 
 - [x] Registrar o levantamento inicial em [Necessidades do Sistema](../01-levantamento-necessidades/APP-IHC_Necessidades_do_Sistema.pdf).
-- [ ] Revisar o levantamento e validar os públicos, as necessidades prioritárias e os contextos de uso.
+- [x] Consolidar as 16 necessidades e registrar a validação de NU11 a NU16 no [DOC-01 v1.1](../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md).
+- [ ] Confirmar as necessidades NU01 a NU10 com os usuários.
+- [ ] Aprovar formalmente a priorização das 16 necessidades.
 - [ ] Pesquisar pelo menos três soluções relacionadas e comparar funcionalidades, aspectos de IHC, recursos colaborativos e limitações.
 
 ## 02 Definição do sistema
 
 - [ ] Definir problema, objetivo geral, objetivos específicos, público-alvo e escopo do aplicativo.
 - [ ] Selecionar e justificar a metodologia de pesquisa, design e desenvolvimento.
-- [ ] Priorizar os fluxos que estarão no protótipo, na implementação e na avaliação.
+- [ ] Selecionar os fluxos que estarão no protótipo e na avaliação a partir das prioridades aprovadas.
 
 ## 03 Requisitos
 
@@ -33,8 +35,7 @@ Aplicativo mobile colaborativo para a comunidade acadêmica da UEMA, com foco em
 
 ## 06 Arquitetura do sistema
 
-- [ ] Definir e justificar as tecnologias para Android e iOS e, quando aplicável, para backend e armazenamento.
-- [ ] Diagramar componentes, responsabilidades e comunicação entre eles.
+- [ ] Representar conceitualmente os componentes e fluxos de informação necessários para orientar as simulações no Figma.
 - [ ] Documentar controle de acesso, compartilhamento de informações e como o aplicativo apoia comunicação, coordenação, cooperação e percepção das atividades do grupo.
 
 ## 07 Arquitetura da informação
@@ -56,26 +57,20 @@ Aplicativo mobile colaborativo para a comunidade acadêmica da UEMA, com foco em
 ## 10 Protótipo de alta fidelidade
 
 - [ ] Criar no Figma um protótipo interativo com os fluxos prioritários, considerando os padrões de Android e iOS.
+- [ ] Simular pesquisa, notificações, envio de trabalhos e consulta offline a materiais previamente baixados. Diferenciar recebimento pelo sistema e visualização pelo professor.
 - [ ] Percorrer os fluxos e testar o acesso ao link compartilhado.
-
-## Implementação do aplicativo
-
-- [ ] Implementar as funcionalidades priorizadas e integrar os componentes previstos na arquitetura.
-- [ ] Verificar os fluxos e critérios de aceitação em Android e iOS. Registrar as plataformas e condições efetivamente testadas.
-- [ ] Organizar o código-fonte e documentar como configurar e executar o aplicativo.
 
 ## Avaliação de IHC
 
 - [ ] Planejar a avaliação com o framework DECIDE antes das sessões. Definir perguntas, métodos, participantes, dispositivos, tarefas, instrumentos e cuidados éticos.
 - [ ] Selecionar e justificar os métodos. Considerar inspeção pelas heurísticas de Nielsen, percurso cognitivo, testes de usabilidade e verificações de acessibilidade, comunicabilidade e colaboração.
-- [ ] Executar a avaliação no protótipo ou no aplicativo, registrar qual versão foi usada e coletar evidências de tarefas concluídas, tempo ou esforço, erros e satisfação, conforme a ISO 9241-11.
+- [ ] Executar a avaliação no protótipo, registrar a versão usada e coletar evidências de tarefas concluídas, tempo ou esforço, erros e satisfação, conforme a ISO 9241-11.
 - [ ] Analisar os resultados, incluindo os aspectos colaborativos avaliados. Priorizar melhorias, aplicar os ajustes viáveis e registrar as limitações.
 
 ## 11 Documentação final e entrega
 
-- [ ] Finalizar o artigo no formato SBC com introdução, objetivos, fundamentação teórica, trabalhos relacionados, metodologia, arquitetura, prototipação, avaliação, considerações finais, trabalhos futuros e referências.
-- [ ] Atualizar resumo e abstract com os resultados efetivamente obtidos. Incluir as fontes consultadas e citadas.
-- [ ] Conferir os quatro entregáveis e seus acessos antes do envio: artigo, protótipo navegável no Figma, código-fonte e resultados da avaliação.
+- [ ] Consolidar as decisões de design e os resultados efetivamente obtidos na documentação do projeto.
+- [ ] Conferir o link e as permissões do protótipo navegável no Figma antes do envio.
 - [ ] Enviar a entrega e registrar a confirmação.
 
 ## Referências do projeto

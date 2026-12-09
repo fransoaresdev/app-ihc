@@ -4,17 +4,22 @@ Projeto Final de IHC
 
 ## Descrição
 
-O Projeto Final de IHC consiste no planejamento, design, prototipação, desenvolvimento e avaliação de um aplicativo mobile colaborativo para a comunidade acadêmica da UEMA, contemplando as plataformas Android e iOS.
+O APP-IHC é um projeto acadêmico de Interação Humano-Computador do PECS/UEMA. A proposta é um ambiente mobile colaborativo para alunos e professores acessarem, organizarem e compartilharem materiais acadêmicos, acompanharem atividades e se comunicarem. O aplicativo foi concebido como ferramenta complementar ao SIGUEMA.
 
-As equipes deverão aplicar os conceitos estudados na disciplina, especialmente os critérios de usabilidade da ISO 9241-11, as heurísticas de Nielsen, a acessibilidade, a comunicabilidade, a sociabilidade e a interação em sistemas colaborativos.
+## Escopo e entrega
 
-O projeto deverá incluir o levantamento de requisitos, a definição da arquitetura, a prototipação no Figma, a implementação do aplicativo e a avaliação da qualidade de uso.
+A entrega final é um protótipo de alta fidelidade no Figma, com dados estáticos representativos e navegação interativa. O contexto é predominantemente online, com consulta offline simulada para materiais previamente baixados. Pesquisa, notificações e envio de trabalhos também são simulados.
 
-A entrega deverá contemplar o artigo científico no formato SBC, o protótipo navegável, o código-fonte e os resultados da avaliação.
+O escopo exclui controle e consulta de notas, presença e frequência, integração real com o SIGUEMA, implementação de frontend, backend, banco de dados e APIs, autenticação real e uploads e downloads reais.
 
-## Visão geral
+## Situação atual
 
-O projeto abrange o planejamento, o design, a prototipação, a implementação e a avaliação da qualidade de uso de um aplicativo colaborativo para a comunidade acadêmica da UEMA.
+A **Etapa 01 — Levantamento de Necessidades** está em andamento. O catálogo v1.1 reúne 16 necessidades. Os usuários propuseram e validaram NU11 a NU16. A confirmação de NU01 a NU10 e a priorização formal de todas as necessidades estão pendentes.
+
+- [DOC-01 Levantamento de Necessidades](01-levantamento-necessidades/DOC-01-levantamento-necessidades.md)
+- [Registro de validação](01-levantamento-necessidades/validacoes/registro-validacao.md)
+- [Checklist do projeto](referencias/checklist-projeto-ihc.md)
+- [Histórico de alterações](CHANGELOG.md)
 
 ## Equipe
 
