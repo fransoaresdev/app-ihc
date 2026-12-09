@@ -12,13 +12,20 @@ O projeto deverá incluir o levantamento de requisitos, a definição da arquite
 
 A entrega deverá contemplar o artigo científico no formato SBC, o protótipo navegável, o código-fonte e os resultados da avaliação.
 
-## Grupo
+## Visão geral
 
-DELMA DA CONCEIÇÃO RODRIGUES
-FRANCISCO SOARES FONSECA
-LUCIANA CINTHIA PINHEIRO PEREIRA
-LUCAS ALVES DE SOUSA
+O projeto abrange o planejamento, o design, a prototipação, a implementação e a avaliação da qualidade de uso de um aplicativo colaborativo para a comunidade acadêmica da UEMA.
 
-## Período
+## Equipe
 
-Inicia em 05/12/2026 às 00h00 e finaliza em 12/12/2026 às 23h59
+- Delma da Conceição Rodrigues
+- Francisco Soares Fonseca
+- Luciana Cinthia Pinheiro Pereira
+- Lucas Alves de Sousa
+
+## Cronograma
+
+| Marco                  | Data       | Horário |
+| ---------------------- | ---------- | ------- |
+| Início do projeto      | 05/12/2026 | 00h00   |
+| Prazo final de entrega | 12/12/2026 | 23h59   |
