@@ -4,7 +4,7 @@ Projeto Final de IHC
 
 ## Descrição
 
-O APP-IHC é um projeto acadêmico da disciplina de Interação Humano-Computador do PECS/UEMA. Seu objetivo é projetar e prototipar um aplicativo mobile colaborativo que facilite o acesso a materiais acadêmicos, a organização de atividades e entregas e a colaboração na pós-graduação da UEMA. O aplicativo tem função complementar ao SIGUEMA.
+O APP-IHC é um projeto da disciplina de Interação Humano-Computador do Mestrado em Engenharia de Software do PECS/UEMA. Seu objetivo é projetar e prototipar um aplicativo mobile colaborativo para a pós-graduação lato sensu e stricto sensu da UEMA, facilitando o acesso a materiais, a organização de atividades e entregas e a colaboração. O aplicativo tem função complementar ao SIGUEMA.
 
 ## Público e perfis
 
@@ -22,7 +22,7 @@ O escopo exclui controle e consulta de notas, presença e frequência, integraç
 
 | Etapa | Status |
 |---|---|
-| [01 — Levantamento de necessidades](01-levantamento-necessidades/) | Catalogada. NU11 a NU16 validadas pelos usuários. Confirmação de NU01 a NU10 e priorização pendentes. |
+| [01 — Levantamento de necessidades](01-levantamento-necessidades/) | 16 necessidades catalogadas. NU01 a NU10 revisadas com o responsável. Validação de NU11 a NU16 relatada. Evidências empíricas, priorização e aprovação formal pendentes. |
 | [02 — Definição do sistema](02-definicao-sistema/) | Documentação consolidada — aguardando aprovação formal. |
 | [03 — Especificação de requisitos](03-requisitos/) | Aguardando autorização para início. |
 | [04 — Experiência do usuário](04-experiencia-usuario/) | Pendente. |
@@ -34,13 +34,15 @@ O escopo exclui controle e consulta de notas, presença e frequência, integraç
 | [10 — Prototipação de alta fidelidade](10-prototipo-alta-fidelidade/) | Pendente. |
 | [11 — Documentação final](11-documentacao-final/) | Pendente. |
 
-- [DOC-01 Levantamento de Necessidades](01-levantamento-necessidades/DOC-01-levantamento-necessidades.md)
+- [DOC-01 v1.2 Levantamento de Necessidades](01-levantamento-necessidades/DOC-01-levantamento-necessidades.md)
+- [Revisão de NU01 a NU10](01-levantamento-necessidades/analises/revisao-necessidades-NU01-NU10.md)
+- [Plano preliminar de validação com usuários](01-levantamento-necessidades/validacoes/plano-validacao-usuarios.md)
 - [DOC-02 Documento de Visão do Produto](02-definicao-sistema/documento-visao/DOC-02-visao-produto.md)
 - [Pendências de validação da Etapa 02](02-definicao-sistema/validacoes/pendencias.md)
 - [Checklist do projeto](referencias/checklist-projeto-ihc.md)
 - [Histórico de alterações](CHANGELOG.md)
 
-A próxima etapa prevista é a especificação de requisitos, após a aprovação formal do DOC-02 e a autorização expressa do responsável pelo projeto.
+As próximas ações são validar as necessidades com usuários, registrar evidências, formalizar a priorização e submeter o DOC-01 e o DOC-02 à aprovação. A especificação de requisitos aguarda autorização expressa do responsável.
 
 ## Equipe
 

@@ -1,6 +1,6 @@
 # Registro das decisões do projeto
 
-As 16 decisões abaixo foram fornecidas como diretrizes aprovadas para a Etapa 02. A coluna de origem identifica a base principal de cada decisão. A aprovação das diretrizes e a aprovação formal do DOC-02 são registros distintos. A validação pelos usuários aplica-se às necessidades com confirmação registrada na Etapa 01.
+As 16 decisões abaixo foram fornecidas como diretrizes aprovadas para a Etapa 02. A coluna de origem identifica a base principal de cada decisão. A aprovação das diretrizes e a aprovação formal do DOC-02 são registros distintos. Em DEC11, a menção à validação de NU15 corresponde ao relato do responsável. Instrumentos e resultados empíricos seguem pendentes de conferência.
 
 | Código | Decisão | Definição | Origem principal |
 |---|---|---|---|
@@ -14,7 +14,7 @@ As 16 decisões abaixo foram fornecidas como diretrizes aprovadas para a Etapa 0
 | DEC08 | Ingresso na disciplina | Solicitação de ingresso realizada pelo aluno. | Aprovação expressa do responsável no direcionamento da Etapa 02. |
 | DEC09 | Aprovação do ingresso | Professor responsável ou administrador autorizado. | Aprovação expressa do responsável no direcionamento da Etapa 02. |
 | DEC10 | Conectividade | Funcionamento predominantemente online. | Premissa consolidada do projeto. |
-| DEC11 | Acesso offline | Consulta de materiais previamente baixados. | Necessidade validada pelos usuários (NU15). |
+| DEC11 | Acesso offline | Consulta de materiais previamente baixados. | Validação com usuários relatada pelo responsável (NU15). |
 | DEC12 | Notas e frequência | Fora do escopo. | Premissa consolidada do projeto. |
 | DEC13 | Integração real com SIGUEMA | Fora do escopo. | Premissa consolidada do projeto. |
 | DEC14 | Entrega final | Protótipo de alta fidelidade no Figma. | Premissa consolidada do projeto. |

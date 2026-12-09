@@ -68,6 +68,8 @@ Espera-se facilitar o acesso aos materiais, reduzir o esforço de busca e a ince
 
 ## Decisões, regras e validação
 
+O [DOC-01 v1.2](../../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md) preserva o catálogo e registra a revisão de NU01 a NU10 com o responsável. Para NU11 a NU16, a validação pelos usuários foi relatada pelo responsável, com evidências empíricas indisponíveis para conferência. As [propostas e questões preliminares da revisão](../../01-levantamento-necessidades/analises/propostas-preliminares.md) complementam a rastreabilidade e aguardam decisão. As diretrizes consolidadas e o escopo de prototipação permanecem vigentes.
+
 - [Registro das 16 decisões e respectivas origens](../decisoes/registro-decisoes.md)
 - [Catálogo das 46 regras preliminares e sobreposições](../regras-negocio/regras-preliminares.md)
 - [Matriz de rastreabilidade das 16 necessidades](../rastreabilidade/matriz-rastreabilidade.md)

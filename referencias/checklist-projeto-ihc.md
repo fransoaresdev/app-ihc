@@ -6,11 +6,14 @@ Protótipo mobile colaborativo para a pós-graduação lato sensu e stricto sens
 
 ## 01 Levantamento de necessidades
 
-**Status:** catálogo consolidado, com confirmações e priorização pendentes.
+**Status:** levantamento consolidado no DOC-01 v1.2, com evidências empíricas, priorização e aprovação formal pendentes.
 
-- [x] Consolidar as 16 necessidades e registrar a validação de NU11 a NU16 no [DOC-01 v1.1](../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md).
-- [ ] Confirmar as necessidades NU01 a NU10 com os usuários (PV01).
+- [x] Identificar e catalogar as 16 necessidades no [DOC-01 v1.2](../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md).
+- [x] Revisar NU01 a NU10 com o responsável e [consolidar os problemas, impactos e propostas](../01-levantamento-necessidades/analises/revisao-necessidades-NU01-NU10.md).
+- [x] Registrar a validação de NU11 a NU16 como relatada pelo responsável e preparar o [plano preliminar de validação](../01-levantamento-necessidades/validacoes/plano-validacao-usuarios.md).
+- [ ] Validar NU01 a NU10 com usuários (PV01) e reunir evidências verificáveis para NU11 a NU16.
 - [ ] Aprovar formalmente a priorização das 16 necessidades (PV02).
+- [ ] Obter a aprovação formal do DOC-01.
 - [ ] Pesquisar pelo menos três soluções relacionadas e comparar funcionalidades, aspectos de IHC, recursos colaborativos e limitações.
 
 ## 02 Definição do sistema

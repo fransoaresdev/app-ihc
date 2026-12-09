@@ -23,4 +23,6 @@ A documentação está consolidada e aguarda aprovação formal. As decisões a 
 | PV17 | Definir o acesso de professores às ofertas encerradas. |
 | PV18 | Validar o detalhamento da matriz de funcionalidades de ofertas ativas e encerradas. |
 
+As PV01 a PV18 preservam seus identificadores. A revisão de NU01 a NU10 acrescenta questões preliminares com referências cruzadas, incluindo permissões, retenção e critérios de interação. [Questões preliminares da Etapa 01](../../01-levantamento-necessidades/analises/propostas-preliminares.md)
+
 A autorização expressa do responsável é necessária para iniciar a Etapa 03. [Registro de validação](registro-validacao.md)

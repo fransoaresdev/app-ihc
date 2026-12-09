@@ -84,3 +84,13 @@
 | RN39 e RN45 | Ambas preservam acervo e histórico no encerramento. Revisar a abrangência dos registros que precisam permanecer disponíveis. |
 
 Na etapa autorizada, revisar também RN26 e RN44 como possíveis requisitos de qualidade da interação ou critérios de aceite e RN08 e RN19 como possíveis requisitos funcionais de auditoria. Preservar todos os identificadores na revisão.
+
+| Identificador | Classificação candidata para revisão em PV15 |
+|---|---|
+| RN07 | Requisito funcional de informação da decisão de ingresso, com critérios de feedback. |
+| RN08 | Requisito funcional de registro e auditoria da solicitação. |
+| RN21 | Requisito funcional de autenticação, derivado de DEC07. |
+| RN25 | Requisito funcional de recuperação de senha, em sobreposição com RN20. |
+| RN26 | Diretriz de interação ou critério de qualidade para erros de autenticação. |
+| RN27 | Requisito funcional de encerramento de sessão. |
+| RN44 | Diretriz de interface ou critério de comunicabilidade para o estado da oferta. |

@@ -1,8 +1,14 @@
 # DOC-01 Levantamento de Necessidades
 
-**Versão 1.1 · 09/12/2026 · Etapa 01 em andamento**
+**Versão 1.2 · 09/12/2026 · Etapa 01 em andamento**
 
 O APP-IHC é um projeto acadêmico de Interação Humano-Computador do PECS/UEMA. O ambiente mobile colaborativo apoia alunos e professores no acesso, na organização e no compartilhamento de materiais acadêmicos, no acompanhamento de atividades e na comunicação. Sua função é complementar ao SIGUEMA.
+
+## Objetivo, público e metodologia
+
+O levantamento identifica e organiza as necessidades dos alunos e professores da pós-graduação lato sensu e stricto sensu da UEMA para orientar o protótipo interativo no Figma. Administradores são um perfil definido para a gestão do aplicativo e podem ser incluídos na validação de tarefas específicas.
+
+A consolidação usou análise documental do [levantamento preliminar](APP-IHC_Necessidades_do_Sistema.pdf), do [DOC-02](../02-definicao-sistema/documento-visao/DOC-02-visao-produto.md) e do relato do responsável fornecido para a revisão. O trabalho registrou os problemas selecionados, descreveu impactos potenciais e verificou vínculos com decisões, módulos e regras preliminares. A data da revisão original, os instrumentos e os resultados empíricos com usuários não estão documentados nos materiais consultados. [Registro da revisão com o responsável](validacoes/registro-revisao-responsavel.md)
 
 ## Catálogo consolidado
 
@@ -25,7 +31,11 @@ O APP-IHC é um projeto acadêmico de Interação Humano-Computador do PECS/UEMA
 | Qualidade da interação | NU09 | Proporcionar uma experiência de uso intuitiva, acessível e eficiente. |
 | Qualidade da interação | NU10 | Garantir um desempenho adequado em dispositivos móveis. |
 
-NU01 a NU10 estão pendentes de confirmação. NU11 a NU16 foram propostas e validadas pelos usuários. A priorização de todas as necessidades aguarda aprovação formal. Consulte o [registro de origem e validação](validacoes/registro-validacao.md).
+## Revisão e situação da validação
+
+NU01 a NU10 foram identificadas e revisadas com o responsável. A prioridade sugerida é alta. A origem de NU11 a NU16 e a validação com usuários foram relatadas pelo responsável, com instrumentos e resultados ainda indisponíveis para conferência. Validação empírica documentada, priorização formal e aprovação formal permanecem pendentes. [Registro de origem e validação](validacoes/registro-validacao.md)
+
+A [revisão detalhada de NU01 a NU10](analises/revisao-necessidades-NU01-NU10.md) reúne problemas relatados, impactos potenciais, descrições e propostas. A [análise de IHC](analises/analise-necessidades.md) reúne a fundamentação e preserva o detalhamento de NU11 a NU16. As [62 questões preliminares](analises/propostas-preliminares.md) seguem abertas.
 
 ## Matriz de rastreabilidade
 
@@ -38,16 +48,27 @@ NU01 a NU10 estão pendentes de confirmação. NU11 a NU16 foram propostas e val
 | NU06 | NU11 | O calendário complementa o acompanhamento com uma visão das atividades e dos prazos por data. |
 | NU07 | NU16 | O usuário pode ajustar as notificações às disciplinas de interesse. |
 
-A [análise de necessidades](analises/analise-necessidades.md) relaciona cada item a fundamentos de IHC e detalha as seis necessidades incorporadas.
+A [matriz consolidada da Etapa 02](../02-definicao-sistema/rastreabilidade/matriz-rastreabilidade.md) registra as relações adicionais entre necessidades e os vínculos com decisões, perfis, módulos e regras preliminares.
 
 ## Premissas e delimitações
 
-- O público-alvo é formado por alunos e professores da UEMA. O contexto de uso é mobile e predominantemente online.
+- O público-alvo é formado por alunos e professores da pós-graduação da UEMA. O contexto de uso é mobile e predominantemente online.
 - A consulta offline é restrita a materiais previamente baixados. O protótipo representa essa situação com dados estáticos, incluindo materiais disponíveis e indisponíveis sem conexão.
 - A entrega final é um protótipo de alta fidelidade no Figma, com dados estáticos representativos, navegação interativa e simulação de funcionalidades e estados. Pesquisa, notificações, envio de trabalhos e acesso offline são simulações sem processamento real.
 - Ficam fora do escopo a implementação de frontend, backend, banco de dados e APIs, a autenticação real, os uploads e downloads reais e a integração real com o SIGUEMA.
 - Ficam fora do escopo o controle e a consulta de notas, presença e frequência. O histórico de trabalhos apresenta situações das entregas, sem notas ou avaliações quantitativas.
 - A confirmação de entrega distingue o recebimento pelo sistema da eventual visualização pelo professor.
+
+## Próximas ações
+
+Refinar e aprovar o [plano de validação com usuários](validacoes/plano-validacao-usuarios.md), coletar e registrar evidências e formalizar a priorização e a aprovação do DOC-01. Submeter o DOC-02 à revisão e aprovação. A especificação de requisitos depende de autorização expressa.
+
+## Referências documentais
+
+- [Levantamento preliminar v1.0](APP-IHC_Necessidades_do_Sistema.pdf)
+- [Roteiro de IHC do projeto](../referencias/projeto_final_ihc_2026.docx)
+- [Registro da revisão com o responsável](validacoes/registro-revisao-responsavel.md)
+- [DOC-02 Documento de Visão do Produto](../02-definicao-sistema/documento-visao/DOC-02-visao-produto.md)
 
 ## Histórico de versões
 
@@ -55,3 +76,4 @@ A [análise de necessidades](analises/analise-necessidades.md) relaciona cada it
 |---|---|---|
 | 1.0 | 08/12/2026 | [Levantamento preliminar em PDF](APP-IHC_Necessidades_do_Sistema.pdf) com NU01 a NU10 e evidências iniciais. |
 | 1.1 | 09/12/2026 | Incorporação de NU11 a NU16 e registro da validação pelos usuários. Consolidação das 16 necessidades, classificação por categorias, atualização da rastreabilidade e revisão da premissa de conectividade. Preservação do papel complementar ao SIGUEMA, das exclusões de notas e frequência e da entrega limitada à prototipação. |
+| 1.2 | 09/12/2026 | Consolidação da revisão de NU01 a NU10, classificação das evidências, detalhamento das necessidades, atualização da rastreabilidade, registro de questões preliminares e plano de validação. A versão qualifica a validação de NU11 a NU16 como relato do responsável, preservando o histórico da v1.1. |

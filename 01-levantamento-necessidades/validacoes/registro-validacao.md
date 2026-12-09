@@ -2,7 +2,32 @@
 
 **Etapa 01 em andamento.** A validação registra a confirmação de uma necessidade. A priorização é uma decisão posterior e aguarda aprovação formal para NU01 a NU16.
 
-## Necessidades do levantamento preliminar
+## Situação consolidada da versão 1.2
+
+Identificação registra o reconhecimento da necessidade. Revisão registra a análise com o responsável. Validação empírica exige evidências verificáveis com usuários. A prioridade sugerida, a priorização formal e a aprovação documental são decisões distintas.
+
+| Código | Origem | Identificação | Revisão | Validação | Evidência disponível | Prioridade sugerida | Prioridade formal | Aprovação formal |
+|---|---|---|---|---|---|---|---|---|
+| NU01 | Relato do responsável | Realizada | Concluída com o responsável | Pendente de validação empírica | Relato documental, sem instrumento empírico | Alta | Pendente | Pendente |
+| NU02 | Relato do responsável | Realizada | Concluída com o responsável | Pendente de validação empírica | Relato documental, sem instrumento empírico | Alta | Pendente | Pendente |
+| NU03 | Relato do responsável | Realizada | Concluída com o responsável | Pendente de validação empírica | Relato documental, sem instrumento empírico | Alta | Pendente | Pendente |
+| NU04 | Relato do responsável | Realizada | Concluída com o responsável | Pendente de validação empírica | Relato documental, sem instrumento empírico | Alta | Pendente | Pendente |
+| NU05 | Relato do responsável | Realizada | Concluída com o responsável | Pendente de validação empírica | Relato documental, sem instrumento empírico | Alta | Pendente | Pendente |
+| NU06 | Relato do responsável | Realizada | Concluída com o responsável | Pendente de validação empírica | Relato documental, sem instrumento empírico | Alta | Pendente | Pendente |
+| NU07 | Relato do responsável | Realizada | Concluída com o responsável | Pendente de validação empírica | Relato documental, sem instrumento empírico | Alta | Pendente | Pendente |
+| NU08 | Relato do responsável | Realizada | Concluída com o responsável | Pendente de validação empírica | Relato documental, sem instrumento empírico | Alta | Pendente | Pendente |
+| NU09 | Relato do responsável | Realizada | Concluída com o responsável | Pendente de validação empírica | Relato documental, sem instrumento empírico | Alta | Pendente | Pendente |
+| NU10 | Relato do responsável | Realizada | Concluída com o responsável | Pendente de validação empírica | Relato documental, sem instrumento empírico | Alta | Pendente | Pendente |
+| NU11 | Usuários, conforme relato do responsável | Realizada | Preservada da v1.1, fora desta revisão | Validação com usuários relatada | Relato documental, sem instrumentos ou resultados verificáveis | Sem nova sugestão registrada | Pendente | Pendente |
+| NU12 | Usuários, conforme relato do responsável | Realizada | Preservada da v1.1, fora desta revisão | Validação com usuários relatada | Relato documental, sem instrumentos ou resultados verificáveis | Sem nova sugestão registrada | Pendente | Pendente |
+| NU13 | Usuários, conforme relato do responsável | Realizada | Preservada da v1.1, fora desta revisão | Validação com usuários relatada | Relato documental, sem instrumentos ou resultados verificáveis | Sem nova sugestão registrada | Pendente | Pendente |
+| NU14 | Usuários, conforme relato do responsável | Realizada | Preservada da v1.1, fora desta revisão | Validação com usuários relatada | Relato documental, sem instrumentos ou resultados verificáveis | Sem nova sugestão registrada | Pendente | Pendente |
+| NU15 | Usuários, conforme relato do responsável | Realizada | Preservada da v1.1, fora desta revisão | Validação com usuários relatada | Relato documental, sem instrumentos ou resultados verificáveis | Sem nova sugestão registrada | Pendente | Pendente |
+| NU16 | Usuários, conforme relato do responsável | Realizada | Preservada da v1.1, fora desta revisão | Validação com usuários relatada | Relato documental, sem instrumentos ou resultados verificáveis | Sem nova sugestão registrada | Pendente | Pendente |
+
+Consulte o [registro da revisão](registro-revisao-responsavel.md) e o [plano preliminar de validação](plano-validacao-usuarios.md).
+
+## Histórico do levantamento preliminar
 
 O [PDF v1.0](../APP-IHC_Necessidades_do_Sistema.pdf) registra observações e um relato de aluno, mas não identifica a origem individual de todos os itens. Quando o PDF descreve uma dificuldade ou proposta de forma geral, o registro abaixo preserva esse nível de detalhe.
 
@@ -21,15 +46,15 @@ O [PDF v1.0](../APP-IHC_Necessidades_do_Sistema.pdf) registra observações e um
 
 ## Necessidades incorporadas na versão 1.1
 
-A atualização do projeto informa que as seis necessidades abaixo foram propostas e validadas pelos usuários. Os materiais consultados não incluem instrumentos, datas, identificação de participantes ou resultados quantitativos dessa validação.
+A versão 1.1 registrou que as seis necessidades haviam sido propostas e validadas pelos usuários conforme informado na atualização do projeto. Os materiais consultados não incluem instrumentos, datas, identificação de participantes ou resultados dessa validação. A tabela histórica abaixo preserva a origem atribuída, com a situação de evidência explicitada.
 
 | Código | Origem | Status |
 |---|---|---|
-| NU11 | Usuários | Validada |
-| NU12 | Usuários | Validada |
-| NU13 | Usuários | Validada |
-| NU14 | Usuários | Validada |
-| NU15 | Usuários | Validada |
-| NU16 | Usuários | Validada |
+| NU11 | Usuários | Validação relatada |
+| NU12 | Usuários | Validação relatada |
+| NU13 | Usuários | Validação relatada |
+| NU14 | Usuários | Validação relatada |
+| NU15 | Usuários | Validação relatada |
+| NU16 | Usuários | Validação relatada |
 
 Consulte o [catálogo e a matriz de rastreabilidade](../DOC-01-levantamento-necessidades.md) e a [análise por necessidade](../analises/analise-necessidades.md).
