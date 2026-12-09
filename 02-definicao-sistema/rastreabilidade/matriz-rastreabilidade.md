@@ -1,0 +1,34 @@
+# Matriz preliminar de rastreabilidade
+
+Fontes dos identificadores: [NU](../../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md), [DEC](../decisoes/registro-decisoes.md), [PER](../perfis/perfis-usuarios.md), [MOD](../escopo/escopo-produto.md) e [RN](../regras-negocio/regras-preliminares.md). As relações indicam como as decisões e regras apoiam cada necessidade. Regras e relações permanecem preliminares.
+
+| Necessidade | Decisões | Perfis | Módulos | Regras relacionadas | IHC |
+|---|---|---|---|---|---|
+| NU01 | DEC15 | PER01, PER02 | MOD02, MOD03 | RN34, RN37 | Arquitetura da informação por oferta. |
+| NU02 | DEC03, DEC10 | PER01, PER02 | MOD02 a MOD10 | — | Contexto de uso mobile e eficiência. |
+| NU03 | DEC15 | PER01, PER02 | MOD02, MOD07 | RN30, RN44 | Reconhecimento e consistência na navegação. |
+| NU04 | DEC04, DEC16 | PER01, PER02 | MOD04, MOD05 | RN34, RN41 | Prevenção de erros e coordenação da entrega. |
+| NU05 | DEC04 | PER01, PER02 | MOD08 | — | Comunicação no Modelo 3C e clareza do interlocutor. |
+| NU06 | DEC15 | PER01, PER02 | MOD04, MOD06 | RN30, RN34 | Coordenação por prazos e períodos. |
+| NU07 | — | PER01, PER02 | MOD10 | — | Visibilidade de avisos e atenção ao contexto. |
+| NU08 | DEC04 | PER01, PER02 | MOD09 | — | Cooperação e sociabilidade. |
+| NU09 | DEC03, DEC14 | PER01 a PER03 | MOD01 a MOD13 | RN26, RN44 como exemplos | Acessibilidade, comunicabilidade e usabilidade transversais. |
+| NU10 | DEC03, DEC14 | PER01 a PER03 | MOD01 a MOD13 | — | Eficiência percebida e contexto de uso. Desempenho técnico fora da avaliação do protótipo. |
+| NU11 | — | PER01, PER02 | MOD06 | — | Visibilidade de prazos e coordenação. |
+| NU12 | — | PER01, PER02 | MOD07 | — | Arquitetura da informação e eficiência de busca. |
+| NU13 | DEC16 | PER01, PER02 | MOD05 | RN34, RN39, RN40, RN45 | Visibilidade do histórico e de estados. |
+| NU14 | — | PER01, PER02 | MOD04, MOD05 | — | Feedback distinto para recebimento e visualização. |
+| NU15 | DEC10, DEC11 | PER01 | MOD03, MOD11 | — | Contexto sem rede e visibilidade da disponibilidade. |
+| NU16 | — | PER01, PER02 | MOD10 | — | Controle do usuário sobre os avisos. |
+
+O traço indica ausência de decisão ou RN específica diretamente associada. A cobertura transversal de NU09 e NU10 se aplica à interação e deixa a origem das capacidades administrativas preservada.
+
+| Capacidade ou delimitação sem origem direta em uma NU | Origem rastreável |
+|---|---|
+| Cadastro, aprovação e autenticação | DEC05 a DEC07, PER01 a PER03, MOD01 e MOD13, RN11 a RN28. Direcionamento de projeto e condições operacionais de acesso. |
+| Solicitação, aprovação e gestão de vínculos | DEC08 e DEC09, PER01 a PER03, MOD02 e MOD13, RN01 a RN10 e RN35. Direcionamento de projeto e controle operacional de ingresso. |
+| Gestão da estrutura acadêmica e de permissões | DEC01, DEC02, DEC04 e DEC15, PER03, MOD13, RN24, RN29 a RN34, RN36 e RN37. Direcionamento e responsabilidades operacionais. |
+| Encerramento e acervo em consulta | DEC16, MOD02 a MOD05, RN38 a RN46. Diretriz de projeto que complementa o acesso a materiais e histórico. |
+| Gestão do perfil | DEC04, PER01 a PER03 e MOD12. Capacidade operacional derivada dos perfis. |
+| Exclusões de notas, frequência e integração real | DEC12 e DEC13. Delimitações do projeto. |
+
