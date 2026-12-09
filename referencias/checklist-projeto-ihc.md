@@ -1,26 +1,33 @@
 # Checklist do Projeto Final de IHC
 
-Protótipo mobile colaborativo para alunos e professores da UEMA. A entrega final é o protótipo de alta fidelidade no Figma, com dados estáticos e navegação interativa. Marque cada item quando o resultado estiver registrado no repositório ou vinculado à documentação final.
+Protótipo mobile colaborativo para a pós-graduação lato sensu e stricto sensu da UEMA, com perfis de aluno, professor e administrador. A entrega final é o protótipo de alta fidelidade no Figma, com dados estáticos representativos, funcionalidades simuladas e navegação interativa. Marque cada item quando o resultado estiver registrado no repositório ou vinculado à documentação final.
 
 **Prazo de entrega conforme o README:** 12/12/2026 às 23h59.
 
 ## 01 Levantamento de necessidades
 
-- [x] Registrar o levantamento inicial em [Necessidades do Sistema](../01-levantamento-necessidades/APP-IHC_Necessidades_do_Sistema.pdf).
+**Status:** catálogo consolidado, com confirmações e priorização pendentes.
+
 - [x] Consolidar as 16 necessidades e registrar a validação de NU11 a NU16 no [DOC-01 v1.1](../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md).
-- [ ] Confirmar as necessidades NU01 a NU10 com os usuários.
-- [ ] Aprovar formalmente a priorização das 16 necessidades.
+- [ ] Confirmar as necessidades NU01 a NU10 com os usuários (PV01).
+- [ ] Aprovar formalmente a priorização das 16 necessidades (PV02).
 - [ ] Pesquisar pelo menos três soluções relacionadas e comparar funcionalidades, aspectos de IHC, recursos colaborativos e limitações.
 
 ## 02 Definição do sistema
 
-- [x] Consolidar problema, objetivos, público, perfis, fluxos, escopos e rastreabilidade no [DOC-02 v1.0](../02-definicao-sistema/documento-visao/DOC-02-visao-produto.md).
-- [ ] Obter a aprovação formal do DOC-02 e registrar as decisões sobre as pendências de validação.
+**Status:** documentação consolidada — aguardando aprovação formal.
+
+- [x] Consolidar a visão, os escopos, as decisões, os fluxos, as regras preliminares e a rastreabilidade no [DOC-02 v1.0](../02-definicao-sistema/documento-visao/DOC-02-visao-produto.md).
+- [ ] Tratar as [pendências de validação da Etapa 02](../02-definicao-sistema/validacoes/pendencias.md).
+- [ ] Obter a aprovação formal do DOC-02 (PV16).
 - [ ] Selecionar os fluxos que estarão no protótipo e na avaliação a partir das prioridades aprovadas.
 
 ## 03 Requisitos
 
+**Status:** aguardando autorização para início.
+
 - [ ] Obter autorização expressa do responsável pelo projeto para iniciar a etapa.
+- [ ] Após a autorização, revisar e classificar RN01 a RN46, preservando os identificadores e analisando as sobreposições registradas (PV15).
 - [ ] Registrar requisitos funcionais e não funcionais com identificador, prioridade e critério de aceitação.
 - [ ] Escrever histórias de usuário para as funcionalidades prioritárias.
 
@@ -58,7 +65,9 @@ Protótipo mobile colaborativo para alunos e professores da UEMA. A entrega fina
 ## 10 Protótipo de alta fidelidade
 
 - [ ] Criar no Figma um protótipo interativo com os fluxos prioritários, considerando os padrões de Android e iOS.
-- [ ] Simular pesquisa, notificações, envio de trabalhos e consulta offline a materiais previamente baixados. Diferenciar recebimento pelo sistema e visualização pelo professor.
+- [ ] Simular cadastro, aprovação administrativa, autenticação e ingresso em ofertas nos fluxos selecionados, com feedback de estado para cada perfil.
+- [ ] Representar a navegação por curso ou programa, período letivo e oferta. Distinguir ofertas ativas e encerradas e preservar a consulta de materiais e do histórico nas encerradas.
+- [ ] Simular pesquisa, calendário, preferências de notificação, envio de trabalhos e consulta offline a materiais previamente baixados. Mostrar o histórico sem notas e diferenciar recebimento pelo sistema de eventual visualização pelo professor.
 - [ ] Percorrer os fluxos e testar o acesso ao link compartilhado.
 
 ## Avaliação de IHC
