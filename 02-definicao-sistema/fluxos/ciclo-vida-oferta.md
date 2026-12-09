@@ -40,17 +40,8 @@ Matriz preliminar:
 | Participar de novas discussões | Sim | Não |
 | Solicitar ingresso | Sim | Não |
 
-A matriz representa uma proposta de detalhamento da decisão de arquivamento com consulta.
+A matriz detalha a proposta de arquivamento com consulta. Os acessos pressupõem o perfil e o vínculo autorizados. O histórico do aluno contém as situações de suas entregas, sem notas ou avaliações quantitativas.
 
-
-- Responsável pelo encerramento.
-- Encerramento manual ou automático.
-- Possibilidade de reabertura.
-- Prazo de retenção dos conteúdos.
-- Comportamento das solicitações pendentes no encerramento.
-- Acesso de professores às ofertas encerradas.
-
-
-Os acessos indicados na matriz pressupõem o perfil e o vínculo autorizados. A disponibilidade para professores em ofertas encerradas segue em validação. O histórico do aluno contém as situações de suas entregas, sem notas ou avaliações quantitativas.
+Seguem em [validação](../validacoes/pendencias.md) o responsável pelo encerramento, a escolha entre encerramento manual ou automático, a reabertura, a retenção dos conteúdos, o tratamento de solicitações pendentes e o acesso de professores às ofertas encerradas.
 
 Consulte o [DOC-02](../documento-visao/DOC-02-visao-produto.md).

@@ -1,5 +1,14 @@
 # Histórico de alterações
 
+## 09/12/2026 · DOC-02 v1.0
+
+- Consolidada a Etapa 02 com a visão do produto, a abrangência da pós-graduação lato sensu e stricto sensu da UEMA e os perfis de aluno, professor e administrador.
+- Registrados autocadastro de alunos e professores, aprovação administrativa de cadastros, autenticação por e-mail e senha e ingresso em ofertas por solicitação e aprovação pelo professor responsável ou administrador autorizado.
+- Documentadas a organização das ofertas por curso ou programa e período letivo e a preservação de materiais e histórico nas ofertas encerradas.
+- Consolidadas DEC01 a DEC16 e registradas RN01 a RN46 como preliminares, com sobreposições sinalizadas para revisão futura.
+- Atualizadas a rastreabilidade, as pendências de validação, o README e o checklist. Preservada a entrega limitada ao protótipo de alta fidelidade no Figma.
+- Etapa 02 aguardando aprovação formal. Etapa 03 aguardando autorização expressa.
+
 ## 09/12/2026 · DOC-01 v1.1
 
 - Incorporadas NU11 a NU16, com origem nos usuários e validação registrada conforme a atualização do projeto.

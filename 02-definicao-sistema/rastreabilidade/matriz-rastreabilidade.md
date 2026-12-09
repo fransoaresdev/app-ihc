@@ -1,6 +1,6 @@
 # Matriz preliminar de rastreabilidade
 
-Fontes dos identificadores: [NU](../../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md), [DEC](../decisoes/registro-decisoes.md), [PER](../perfis/perfis-usuarios.md), [MOD](../escopo/escopo-produto.md) e [RN](../regras-negocio/regras-preliminares.md). As relações indicam como as decisões e regras apoiam cada necessidade. Regras e relações permanecem preliminares.
+As relações indicam como as decisões e regras apoiam cada necessidade. Regras e relações permanecem preliminares. [Necessidades](../../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md) · [Decisões](../decisoes/registro-decisoes.md) · [Perfis](../perfis/perfis-usuarios.md) · [Módulos](../escopo/escopo-produto.md) · [Regras](../regras-negocio/regras-preliminares.md)
 
 | Necessidade | Decisões | Perfis | Módulos | Regras relacionadas | IHC |
 |---|---|---|---|---|---|

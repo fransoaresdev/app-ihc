@@ -14,12 +14,13 @@ Protótipo mobile colaborativo para alunos e professores da UEMA. A entrega fina
 
 ## 02 Definição do sistema
 
-- [ ] Definir problema, objetivo geral, objetivos específicos, público-alvo e escopo do aplicativo.
-- [ ] Selecionar e justificar a metodologia de pesquisa, design e desenvolvimento.
+- [x] Consolidar problema, objetivos, público, perfis, fluxos, escopos e rastreabilidade no [DOC-02 v1.0](../02-definicao-sistema/documento-visao/DOC-02-visao-produto.md).
+- [ ] Obter a aprovação formal do DOC-02 e registrar as decisões sobre as pendências de validação.
 - [ ] Selecionar os fluxos que estarão no protótipo e na avaliação a partir das prioridades aprovadas.
 
 ## 03 Requisitos
 
+- [ ] Obter autorização expressa do responsável pelo projeto para iniciar a etapa.
 - [ ] Registrar requisitos funcionais e não funcionais com identificador, prioridade e critério de aceitação.
 - [ ] Escrever histórias de usuário para as funcionalidades prioritárias.
 

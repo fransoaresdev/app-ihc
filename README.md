@@ -4,22 +4,43 @@ Projeto Final de IHC
 
 ## Descrição
 
-O APP-IHC é um projeto acadêmico de Interação Humano-Computador do PECS/UEMA. A proposta é um ambiente mobile colaborativo para alunos e professores acessarem, organizarem e compartilharem materiais acadêmicos, acompanharem atividades e se comunicarem. O aplicativo foi concebido como ferramenta complementar ao SIGUEMA.
+O APP-IHC é um projeto acadêmico da disciplina de Interação Humano-Computador do PECS/UEMA. Seu objetivo é projetar e prototipar um aplicativo mobile colaborativo que facilite o acesso a materiais acadêmicos, a organização de atividades e entregas e a colaboração na pós-graduação da UEMA. O aplicativo tem função complementar ao SIGUEMA.
+
+## Público e perfis
+
+- **Aluno:** estudante de especialização, mestrado ou doutorado que consulta materiais, solicita ingresso em ofertas e acompanha atividades e entregas.
+- **Professor:** docente da pós-graduação que organiza as atividades de suas ofertas, publica conteúdos e analisa solicitações de ingresso.
+- **Administrador:** responsável autorizado pela gestão de usuários, vínculos e estrutura acadêmica do aplicativo.
 
 ## Escopo e entrega
 
-A entrega final é um protótipo de alta fidelidade no Figma, com dados estáticos representativos e navegação interativa. O contexto é predominantemente online, com consulta offline simulada para materiais previamente baixados. Pesquisa, notificações e envio de trabalhos também são simulados.
+A entrega final é um protótipo de alta fidelidade no Figma, com dados estáticos representativos e navegação interativa. Serão simulados cadastro de alunos e professores com aprovação administrativa, autenticação por e-mail e senha, ingresso em ofertas por solicitação e aprovação pelo professor responsável ou administrador autorizado, além dos fluxos acadêmicos da proposta. As ofertas são organizadas por curso ou programa e período letivo. Após o encerramento, alunos vinculados podem consultar materiais e seu histórico de entregas. O contexto é predominantemente online, com consulta offline simulada para materiais previamente baixados.
 
 O escopo exclui controle e consulta de notas, presença e frequência, integração real com o SIGUEMA, implementação de frontend, backend, banco de dados e APIs, autenticação real e uploads e downloads reais.
 
-## Situação atual
+## Etapas e estrutura do repositório
 
-A **Etapa 01 — Levantamento de Necessidades** está em andamento. O catálogo v1.1 reúne 16 necessidades. Os usuários propuseram e validaram NU11 a NU16. A confirmação de NU01 a NU10 e a priorização formal de todas as necessidades estão pendentes.
+| Etapa | Status |
+|---|---|
+| [01 — Levantamento de necessidades](01-levantamento-necessidades/) | Catalogada. NU11 a NU16 validadas pelos usuários. Confirmação de NU01 a NU10 e priorização pendentes. |
+| [02 — Definição do sistema](02-definicao-sistema/) | Documentação consolidada — aguardando aprovação formal. |
+| [03 — Especificação de requisitos](03-requisitos/) | Aguardando autorização para início. |
+| [04 — Experiência do usuário](04-experiencia-usuario/) | Pendente. |
+| [05 — Modelagem do sistema](05-modelagem-sistema/) | Pendente. |
+| [06 — Arquitetura do sistema](06-arquitetura-sistema/) | Pendente. |
+| [07 — Arquitetura da informação](07-arquitetura-informacao/) | Pendente. |
+| [08 — Prototipação de baixa fidelidade](08-prototipo-baixa-fidelidade/) | Pendente. |
+| [09 — Design de interface](09-design-interface/) | Pendente. |
+| [10 — Prototipação de alta fidelidade](10-prototipo-alta-fidelidade/) | Pendente. |
+| [11 — Documentação final](11-documentacao-final/) | Pendente. |
 
 - [DOC-01 Levantamento de Necessidades](01-levantamento-necessidades/DOC-01-levantamento-necessidades.md)
-- [Registro de validação](01-levantamento-necessidades/validacoes/registro-validacao.md)
+- [DOC-02 Documento de Visão do Produto](02-definicao-sistema/documento-visao/DOC-02-visao-produto.md)
+- [Pendências de validação da Etapa 02](02-definicao-sistema/validacoes/pendencias.md)
 - [Checklist do projeto](referencias/checklist-projeto-ihc.md)
 - [Histórico de alterações](CHANGELOG.md)
+
+A próxima etapa prevista é a especificação de requisitos, após a aprovação formal do DOC-02 e a autorização expressa do responsável pelo projeto.
 
 ## Equipe
 

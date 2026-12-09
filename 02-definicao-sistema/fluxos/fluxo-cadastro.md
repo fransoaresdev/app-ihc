@@ -13,8 +13,9 @@ flowchart TD
     E --> F{Cadastro aprovado?}
     F -->|Sim| G[Conta autorizada]
     F -->|Não| H[Cadastro recusado]
-    G --> I[Autenticação]
-    H --> J[Informar decisão]
+    G --> J[Informar decisão]
+    H --> J
+    J -->|Se aprovada| I[Autenticação]
 ```
 
 Estados preliminares:
@@ -38,12 +39,6 @@ Campos cadastrais propostos:
 | Confirmação de senha | Sim | Sim |
 | Ciência do aviso de privacidade | Sim | Sim |
 
-Os campos cadastrais ainda deverão ser validados.
-
-Considere que professores podem atuar em mais de um curso ou programa.
-
-
-
-O protótipo usa dados fictícios. A verificação do vínculo institucional, os campos cadastrais e a criação inicial de contas administrativas seguem em [validação](../validacoes/pendencias.md). O cadastro de docentes admite a possibilidade de atuação em mais de um curso ou programa.
+O protótipo usa dados fictícios. A proposta considera que professores podem atuar em mais de um curso ou programa. A verificação do vínculo institucional, os campos cadastrais e a criação inicial de contas administrativas seguem em [validação](../validacoes/pendencias.md).
 
 Consulte o [DOC-02](../documento-visao/DOC-02-visao-produto.md).
