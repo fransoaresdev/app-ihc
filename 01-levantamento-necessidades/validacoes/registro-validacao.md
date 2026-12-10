@@ -2,6 +2,10 @@
 
 **Etapa 01 em andamento.** A validação registra a confirmação de uma necessidade. A priorização é uma decisão posterior e aguarda aprovação formal para NU01 a NU16.
 
+## Pesquisa comparativa na versão 1.3
+
+A pesquisa de soluções relacionadas foi atendida documentalmente. A confirmação de NU01 a NU10 com usuários, as evidências de NU11 a NU16, a priorização e a aprovação formal seguem pendentes. [Pesquisa comparativa](../analises/solucoes-relacionadas/pesquisa-solucoes-relacionadas.md) · [Auditoria](../analises/solucoes-relacionadas/auditoria-pesquisa.md)
+
 ## Situação consolidada da versão 1.2
 
 Identificação registra o reconhecimento da necessidade. Revisão registra a análise com o responsável. Validação empírica exige evidências verificáveis com usuários. A prioridade sugerida, a priorização formal e a aprovação documental são decisões distintas.

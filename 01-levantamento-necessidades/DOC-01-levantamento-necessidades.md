@@ -1,6 +1,6 @@
 # DOC-01 Levantamento de Necessidades
 
-**Versão 1.2 · 09/12/2026 · Etapa 01 em andamento**
+**Versão 1.3 · 10/12/2026 · Etapa 01 em andamento**
 
 O APP-IHC é um projeto acadêmico de Interação Humano-Computador do PECS/UEMA. O ambiente mobile colaborativo apoia alunos e professores no acesso, na organização e no compartilhamento de materiais acadêmicos, no acompanhamento de atividades e na comunicação. Sua função é complementar ao SIGUEMA.
 
@@ -50,6 +50,17 @@ A [revisão detalhada de NU01 a NU10](analises/revisao-necessidades-NU01-NU10.md
 
 A [matriz consolidada da Etapa 02](../02-definicao-sistema/rastreabilidade/matriz-rastreabilidade.md) registra as relações adicionais entre necessidades e os vínculos com decisões, perfis, módulos e regras preliminares.
 
+## Pesquisa de soluções relacionadas
+
+A pesquisa documental comparativa de caráter exploratório mapeou mecanismos para NU01 a NU16. A seleção reúne o SIGUEMA Acadêmico como referência institucional, Moodle e Canvas LMS pela documentação mobile, Google Classroom pelo fluxo de turma e Microsoft Teams for Education pela colaboração em equipes.
+
+As fontes oficiais documentam organização de materiais, tarefas e comunicação nas cinco soluções. Calendário, pesquisa, histórico, confirmação, offline e preferências por disciplina variam por plataforma e configuração. A análise relaciona esses mecanismos a Nielsen, ISO 9241-11, ISO 9241-210, WCAG 2.2 e Modelo 3C. Awareness apoia a percepção de eventos, estados e contribuições. A atividade comparativa foi atendida documentalmente. Usabilidade, acessibilidade dos fluxos, desempenho e relevância das necessidades dependem de avaliação própria. As oportunidades são candidatas para o Figma.
+
+- [Pesquisa, IHC, Modelo 3C, mobile, acessibilidade e oportunidades](analises/solucoes-relacionadas/pesquisa-solucoes-relacionadas.md)
+- [Matriz das 16 necessidades e justificativas das 80 relações](analises/solucoes-relacionadas/matriz-comparativa-necessidades.md)
+- [Fontes e referências bibliográficas](analises/solucoes-relacionadas/registro-fontes-e-evidencias.md)
+- [Auditoria documental](analises/solucoes-relacionadas/auditoria-pesquisa.md)
+
 ## Premissas e delimitações
 
 - O público-alvo é formado por alunos e professores da pós-graduação da UEMA. O contexto de uso é mobile e predominantemente online.
@@ -77,3 +88,4 @@ Refinar e aprovar o [plano de validação com usuários](validacoes/plano-valida
 | 1.0 | 08/12/2026 | [Levantamento preliminar em PDF](APP-IHC_Necessidades_do_Sistema.pdf) com NU01 a NU10 e evidências iniciais. |
 | 1.1 | 09/12/2026 | Incorporação de NU11 a NU16 e registro da validação pelos usuários. Consolidação das 16 necessidades, classificação por categorias, atualização da rastreabilidade e revisão da premissa de conectividade. Preservação do papel complementar ao SIGUEMA, das exclusões de notas e frequência e da entrega limitada à prototipação. |
 | 1.2 | 09/12/2026 | Consolidação da revisão de NU01 a NU10, classificação das evidências, detalhamento das necessidades, atualização da rastreabilidade, registro de questões preliminares e plano de validação. A versão qualifica a validação de NU11 a NU16 como relato do responsável, preservando o histórico da v1.1. |
+| 1.3 | 10/12/2026 | Inclusão da pesquisa de cinco soluções, matriz de evidências, fundamentação complementar de IHC e oportunidades candidatas. |

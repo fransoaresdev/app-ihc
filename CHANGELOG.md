@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 10/12/2026 · DOC-01 v1.3 · DOC-02 v1.1
+
+- Incorporada a pesquisa de SIGUEMA Acadêmico, Moodle, Canvas LMS, Google Classroom e Microsoft Teams for Education, com 80 classificações justificadas para as 16 necessidades.
+- Registradas as análises de IHC, Modelo 3C, awareness, mobile e acessibilidade, com oportunidades candidatas, referências acadêmicas e limites das evidências.
+- Integrados os resultados à visão do produto, à rastreabilidade, ao registro de validação, ao README e ao checklist. A entrega segue limitada ao protótipo interativo no Figma, com validação e aprovações formais pendentes.
+
 ## 09/12/2026 · DOC-01 v1.2
 
 - Consolidada a revisão de NU01 a NU10 com o responsável, incluindo problemas relatados, impactos potenciais, necessidades detalhadas e propostas de interação.

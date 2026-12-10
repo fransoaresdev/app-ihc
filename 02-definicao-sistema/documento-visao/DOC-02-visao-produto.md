@@ -1,6 +1,6 @@
 # DOC-02 Documento de Visão do Produto
 
-**Projeto APP-IHC · Versão 1.0 · 09/12/2026**
+**Projeto APP-IHC · Versão 1.1 · 10/12/2026**
 **Etapa 02: documentação consolidada — aguardando aprovação formal.**
 
 ## Contexto, problema e justificativa
@@ -10,6 +10,8 @@ O APP-IHC é um projeto da disciplina de Interação Humano-Computador do PECS/U
 ## Definição do sistema e objetivo geral
 
 Projetar e prototipar em alta fidelidade um aplicativo mobile colaborativo para alunos e professores da pós-graduação lato sensu e stricto sensu da UEMA. O APP-IHC centraliza materiais por oferta, apoia atividades, prazos e entregas e facilita a comunicação e a colaboração acadêmicas. Seu papel é complementar ao SIGUEMA.
+
+A pesquisa comparativa documenta a Turma Virtual como referência institucional e identifica padrões de contexto de turma, painel de prazos, retorno de entrega, acesso mobile e colaboração. Essas evidências fundamentam oportunidades candidatas para o protótipo das ofertas da pós-graduação da UEMA e seu papel complementar ao SIGUEMA. A adequação ao contexto exige avaliação com usuários. [Pesquisa comparativa](../../01-levantamento-necessidades/analises/solucoes-relacionadas/pesquisa-solucoes-relacionadas.md) · [Rastreabilidade das propostas](../../01-levantamento-necessidades/analises/solucoes-relacionadas/pesquisa-solucoes-relacionadas.md#rastreabilidade-das-propostas)
 
 ## Objetivos específicos
 
@@ -68,7 +70,7 @@ Espera-se facilitar o acesso aos materiais, reduzir o esforço de busca e a ince
 
 ## Decisões, regras e validação
 
-O [DOC-01 v1.2](../../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md) preserva o catálogo e registra a revisão de NU01 a NU10 com o responsável. Para NU11 a NU16, a validação pelos usuários foi relatada pelo responsável, com evidências empíricas indisponíveis para conferência. As [propostas e questões preliminares da revisão](../../01-levantamento-necessidades/analises/propostas-preliminares.md) complementam a rastreabilidade e aguardam decisão. As diretrizes consolidadas e o escopo de prototipação permanecem vigentes.
+O [DOC-01 v1.3](../../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md) preserva o catálogo e registra a revisão de NU01 a NU10 com o responsável. Para NU11 a NU16, a validação pelos usuários foi relatada pelo responsável, com evidências empíricas indisponíveis para conferência. As [propostas e questões preliminares da revisão](../../01-levantamento-necessidades/analises/propostas-preliminares.md) complementam a rastreabilidade e aguardam decisão. As diretrizes consolidadas e o escopo de prototipação permanecem vigentes.
 
 - [Registro das 16 decisões e respectivas origens](../decisoes/registro-decisoes.md)
 - [Catálogo das 46 regras preliminares e sobreposições](../regras-negocio/regras-preliminares.md)
@@ -82,3 +84,4 @@ A Etapa 03 aguarda autorização expressa do responsável.
 | Versão | Data | Alteração |
 |---|---|---|
 | 1.0 | 09/12/2026 | Visão inicial consolidada com decisões, perfis, organização acadêmica, fluxos, escopos, regras preliminares, fundamentação em IHC, rastreabilidade e pendências. |
+| 1.1 | 10/12/2026 | Inclusão da pesquisa comparativa, do posicionamento acadêmico e dos vínculos com oportunidades candidatas. |
