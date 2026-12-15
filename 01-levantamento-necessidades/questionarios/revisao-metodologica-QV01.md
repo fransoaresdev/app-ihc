@@ -1,0 +1,20 @@
+# Revisão metodológica proposta — QV01 v1.0
+
+A aprovação preliminar e a redação integral da v1.0 estão registradas no [instrumento](QV01-questionario-validacao.md) e no [registro de validação](../validacoes/registro-validacao.md#preparação-do-qv01-e-aprovação-preliminar). As propostas abaixo aguardam revisão e aprovação. O pré-teste deve verificar clareza, possível indução, equivalência entre perfis, ordem, fadiga, escalas, uso de N/A, cobertura e preenchimento mobile.
+
+| ID | Item | Problema identificado | Alteração ou verificação proposta | Justificativa | Status |
+|---|---|---|---|---|---|
+| REV-QV01-01 | Q14.2 | Anexar, localizar e corrigir são ações distintas | Desdobrar os três problemas, ou testar um item focal e investigar os restantes em Q21 | A frequência conjunta não identifica a ação afetada | Pendente |
+| REV-QV01-02 | Q17.2 | Legibilidade e seleção de controles podem ter causas distintas | Separar leitura de texto e seleção de controles | Diferencia barreira visual de interação motora | Pendente |
+| REV-QV01-03 | Q17.3 | Mensagem de erro e retorno de sucesso podem divergir | Separar compreensão do erro de clareza do resultado da operação | Localiza a lacuna de feedback | Pendente |
+| REV-QV01-04 | Q18.9 | Intuitividade, acessibilidade e eficiência aparecem juntas | Testar interpretação e avaliar subitens com regra de agregação explícita | A avaliação global não estima cada dimensão de NU09 | Pendente |
+| REV-QV01-05 | Q02–Q05 | “Outro” e participantes sem uso anterior exigem triagem, e Q03 começa em “Menos de 6 meses” | Definir elegibilidade antes da coleta e avaliar alternativa de não utilização ou orientação de salto | Evita duração presumida para quem marcou “Nunca” | Pendente |
+| REV-QV01-06 | Q06 | “Nenhuma” pode aparecer com ferramentas selecionadas | Testar mensagem de exclusividade e registrar regra de limpeza | Reduz ambiguidade sem descartar o questionário inteiro | Pendente |
+| REV-QV01-07 | Q12.5 | Estar offline e ter material previamente baixado são situações diferentes | Considerar formulação explícita sobre arquivos previamente baixados, preservando a intenção de NU15 | Melhora a correspondência com Q18.15 | Pendente |
+| REV-QV01-08 | Q14.1 e Q14.4 | Envio, recebimento pelo sistema, leitura docente e avaliação podem ser confundidos | Testar interpretação dos dois perfis e considerar redações focadas em estados distintos | Esclarece o sentido de confirmação e evita misturar eventos | Pendente |
+| REV-QV01-09 | Q12–Q19 | Ordem, extensão das grades e rótulos podem gerar ancoragem ou fadiga | Comparar grades e itens individuais no celular e consolidar tempo mediano, erros e desistências; testar entendimento de N/A | Preserva o instrumento único e melhora a aplicação | Pendente |
+| REV-QV01-10 | Q15.3, Q17.4 e Q23 | Professores podem inferir experiências de alunos, e relatos de acessibilidade podem expor informações sensíveis | Reforçar resposta com base em experiência pessoal e testar N/A; revisar a instrução de privacidade | Reduz inferências e exposição indevida | Pendente |
+| REV-QV01-11 | Q19 | Limite de cinco, ordem e eventual ausência influenciam PP | Testar a validação, congelar a regra para vazios e verificar um formato que facilite percorrer as 16 opções | Dá clareza ao denominador e reduz viés de posição | Pendente |
+| REV-QV01-12 | Q01 | Consentimento ainda depende de revisão institucional | Conferir contato, finalidade, riscos, benefícios, dados, armazenamento, direitos e encaminhamento ético | Prontidão para pré-teste com pessoas e aplicação | Pendente |
+
+Antes da coleta, o responsável precisa decidir elegibilidade, obrigatoriedade dos blocos além do consentimento, mínimo de itens válidos, limites de suficiência, critério de PF alta, tratamento de duplicidades e divergências, uso das respostas do pré-teste e formato definitivo. Priorizar lacunas de [cobertura detalhada](matriz-rastreabilidade-questionario.md#cobertura-dos-problemas-detalhados) pelo impacto e pela possibilidade de investigá-las nos relatos ou em instrumentos complementares. Qualquer alteração aprovada deve receber versão própria e constar no registro de mudanças.

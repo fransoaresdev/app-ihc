@@ -6,12 +6,19 @@ Protótipo mobile colaborativo para a pós-graduação lato sensu e stricto sens
 
 ## 01 Levantamento de necessidades
 
-**Status:** levantamento consolidado no DOC-01 v1.3, com pesquisa comparativa atendida documentalmente. Evidências empíricas, priorização e aprovação formal pendentes.
+**Status:** levantamento consolidado no DOC-01 v1.4, com pesquisa comparativa atendida documentalmente. QV01 aprovado preliminarmente. Evidências empíricas, priorização e aprovação formal pendentes.
 
 - [x] Identificar as necessidades.
-- [x] Catalogar as 16 necessidades no [DOC-01 v1.3](../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md).
+- [x] Catalogar as 16 necessidades no [DOC-01 v1.4](../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md).
 - [x] Revisar NU01 a NU10 com o responsável e [consolidar os problemas, impactos e propostas](../01-levantamento-necessidades/analises/revisao-necessidades-NU01-NU10.md).
 - [x] Registrar a validação de NU11 a NU16 como relatada pelo responsável e preparar o [plano preliminar de validação](../01-levantamento-necessidades/validacoes/plano-validacao-usuarios.md).
+- [x] Elaborar o [QV01 v1.0](../01-levantamento-necessidades/questionarios/QV01-questionario-validacao.md) como questionário único para alunos e professores.
+- [x] Registrar a [aprovação preliminar](../01-levantamento-necessidades/validacoes/registro-validacao.md#preparação-do-qv01-e-aprovação-preliminar).
+- [ ] Concluir a revisão metodológica, verificar as exigências éticas e institucionais e obter aprovação definitiva.
+- [ ] Configurar o formulário e realizar o pré-teste conforme o [protocolo](../01-levantamento-necessidades/questionarios/protocolo-aplicacao-qv01.md).
+- [ ] Aplicar o QV01.
+- [ ] Coletar respostas e registrar evidências.
+- [ ] Realizar a análise quantitativa e qualitativa.
 - [ ] Validar NU01 a NU10 com usuários (PV01) e reunir evidências verificáveis para NU11 a NU16.
 - [ ] Aprovar formalmente a priorização das 16 necessidades (PV02).
 - [ ] Obter a aprovação formal do DOC-01.
@@ -21,7 +28,7 @@ Protótipo mobile colaborativo para a pós-graduação lato sensu e stricto sens
 
 **Status:** documentação consolidada — aguardando aprovação formal.
 
-- [x] Consolidar a visão, os escopos, as decisões, os fluxos, as regras preliminares e a rastreabilidade no [DOC-02 v1.1](../02-definicao-sistema/documento-visao/DOC-02-visao-produto.md).
+- [x] Consolidar a visão, os escopos, as decisões, os fluxos, as regras preliminares e a rastreabilidade no [DOC-02 v1.2](../02-definicao-sistema/documento-visao/DOC-02-visao-produto.md).
 - [ ] Tratar as [pendências de validação da Etapa 02](../02-definicao-sistema/validacoes/pendencias.md).
 - [ ] Obter a aprovação formal do DOC-02 (PV16).
 - [ ] Selecionar os fluxos que estarão no protótipo e na avaliação a partir das prioridades aprovadas.

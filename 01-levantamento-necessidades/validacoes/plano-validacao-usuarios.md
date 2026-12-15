@@ -2,6 +2,10 @@
 
 **Status:** proposto, sem execução registrada. O objetivo é verificar em quais contextos NU01 a NU16 se manifestam, medir separadamente a importância atribuída a elas e reunir evidências para priorização e aprovação formal. A [revisão com o responsável](registro-revisao-responsavel.md) orienta a preparação dos instrumentos.
 
+## Evolução para o QV01
+
+O [QV01 v1.0](../questionarios/QV01-questionario-validacao.md) operacionaliza a proposta mais recente com um questionário único aprovado preliminarmente pelo responsável. As sugestões abaixo são o plano inicial. O [método proposto para o QV01](../questionarios/metodologia-validacao.md) descreve as diferenças de escala, quantidade de itens e interpretação. O [protocolo](../questionarios/protocolo-aplicacao-qv01.md) reúne pré-teste, formulário, aplicação e proteção de dados. A inclusão de administradores permanece uma possibilidade para uma investigação complementar fora do público do QV01.
+
 ## Participantes e seleção
 
 A amostra candidata, por conveniência e diversidade de perfis, reúne 5 alunos de especialização, 10 de mestrado, 5 de doutorado e 5 professores da pós-graduação da UEMA, em um total proposto de 25 pessoas. Selecionar pessoas com vínculo atual, contemplando diferentes experiências de uso mobile e condições de conectividade. Avaliar a participação de administradores quando houver tarefas específicas de gestão ou controle de acesso. A amostra exploratória tem alcance limitado e não sustenta generalizações para toda a UEMA.

@@ -23,6 +23,8 @@ A documentação está consolidada e aguarda aprovação formal. As decisões a 
 | PV17 | Definir o acesso de professores às ofertas encerradas. |
 | PV18 | Validar o detalhamento da matriz de funcionalidades de ofertas ativas e encerradas. |
 
+A PV01 segue aberta. A estratégia de questionário único foi aprovada e o QV01 v1.0 teve aprovação preliminar. Revisão metodológica, aprovação definitiva, configuração, encaminhamento ético e institucional, pré-teste, aplicação, coleta, análises e consolidação das evidências permanecem pendentes. A Q19 prepara a priorização relativa e PV02 aguarda decisão formal. [Subatividades e estados da validação](../../01-levantamento-necessidades/validacoes/registro-validacao.md#preparação-do-qv01-e-aprovação-preliminar)
+
 As PV01 a PV18 preservam seus identificadores. A revisão de NU01 a NU10 acrescenta questões preliminares com referências cruzadas, incluindo permissões, retenção e critérios de interação. [Questões preliminares da Etapa 01](../../01-levantamento-necessidades/analises/propostas-preliminares.md)
 
 A autorização expressa do responsável é necessária para iniciar a Etapa 03. [Registro de validação](registro-validacao.md)

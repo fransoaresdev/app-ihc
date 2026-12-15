@@ -23,6 +23,8 @@ As relações indicam como as decisões e regras apoiam cada necessidade. Regras
 
 O traço indica ausência de decisão ou RN específica diretamente associada. A cobertura transversal de NU09 e NU10 se aplica à interação e deixa a origem das capacidades administrativas preservada.
 
+A [matriz do QV01](../../01-levantamento-necessidades/questionarios/matriz-rastreabilidade-questionario.md) vincula as 16 necessidades às perguntas de frequência, importância e priorização e registra limites de cobertura. Os resultados e pareceres permanecem pendentes.
+
 ## Evidências e oportunidades da pesquisa comparativa
 
 O [complemento de rastreabilidade](../../01-levantamento-necessidades/analises/solucoes-relacionadas/pesquisa-solucoes-relacionadas.md#rastreabilidade-das-propostas) relaciona NU01 a NU16 a evidências de SR01 a SR05, oportunidades OP01 a OP10, diretrizes DA01 a DA10, heurísticas de Nielsen, Modelo 3C, módulos e decisões pertinentes. A [matriz comparativa](../../01-levantamento-necessidades/analises/solucoes-relacionadas/matriz-comparativa-necessidades.md) apresenta a cobertura e seus limites. Os vínculos de design têm status candidato.

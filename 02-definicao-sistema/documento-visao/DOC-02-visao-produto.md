@@ -1,6 +1,6 @@
 # DOC-02 Documento de Visão do Produto
 
-**Projeto APP-IHC · Versão 1.1 · 10/12/2026**
+**Projeto APP-IHC · Versão 1.2 · 10/12/2026**
 **Etapa 02: documentação consolidada — aguardando aprovação formal.**
 
 ## Contexto, problema e justificativa
@@ -70,12 +70,14 @@ Espera-se facilitar o acesso aos materiais, reduzir o esforço de busca e a ince
 
 ## Decisões, regras e validação
 
-O [DOC-01 v1.3](../../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md) preserva o catálogo e registra a revisão de NU01 a NU10 com o responsável. Para NU11 a NU16, a validação pelos usuários foi relatada pelo responsável, com evidências empíricas indisponíveis para conferência. As [propostas e questões preliminares da revisão](../../01-levantamento-necessidades/analises/propostas-preliminares.md) complementam a rastreabilidade e aguardam decisão. As diretrizes consolidadas e o escopo de prototipação permanecem vigentes.
+O [DOC-01 v1.4](../../01-levantamento-necessidades/DOC-01-levantamento-necessidades.md) preserva o catálogo e registra a revisão de NU01 a NU10 com o responsável. Para NU11 a NU16, a validação pelos usuários foi relatada pelo responsável, com evidências empíricas indisponíveis para conferência. As [propostas e questões preliminares da revisão](../../01-levantamento-necessidades/analises/propostas-preliminares.md) complementam a rastreabilidade e aguardam decisão. As diretrizes consolidadas e o escopo de prototipação permanecem vigentes.
 
 - [Registro das 16 decisões e respectivas origens](../decisoes/registro-decisoes.md)
 - [Catálogo das 46 regras preliminares e sobreposições](../regras-negocio/regras-preliminares.md)
 - [Matriz de rastreabilidade das 16 necessidades](../rastreabilidade/matriz-rastreabilidade.md)
 - [Registro de validação](../validacoes/registro-validacao.md) e [pendências](../validacoes/pendencias.md)
+
+O [QV01 v1.0](../../01-levantamento-necessidades/questionarios/QV01-questionario-validacao.md) está aprovado preliminarmente como instrumento único para alunos e professores. A revisão metodológica, a aplicação, a produção de evidências e a priorização formal permanecem pendentes. [Acompanhamento de PV01 e PV02](../validacoes/pendencias.md)
 
 A Etapa 03 aguarda autorização expressa do responsável.
 
@@ -85,3 +87,4 @@ A Etapa 03 aguarda autorização expressa do responsável.
 |---|---|---|
 | 1.0 | 09/12/2026 | Visão inicial consolidada com decisões, perfis, organização acadêmica, fluxos, escopos, regras preliminares, fundamentação em IHC, rastreabilidade e pendências. |
 | 1.1 | 10/12/2026 | Inclusão da pesquisa comparativa, do posicionamento acadêmico e dos vínculos com oportunidades candidatas. |
+| 1.2 | 10/12/2026 | Atualização da referência ao DOC-01 e registro da preparação da validação pelo QV01. |

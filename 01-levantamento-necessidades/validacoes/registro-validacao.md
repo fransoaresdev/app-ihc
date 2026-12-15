@@ -2,6 +2,35 @@
 
 **Etapa 01 em andamento.** A validação registra a confirmação de uma necessidade. A priorização é uma decisão posterior e aguarda aprovação formal para NU01 a NU16.
 
+## Preparação do QV01 e aprovação preliminar
+
+O responsável pelo projeto selecionou expressamente **Opção A — Questionário único, com as mesmas perguntas para alunos e professores**. Na sequência, declarou:
+
+> Aprovo preliminarmente o instrumento QV01.
+
+A fonte do registro é a declaração reproduzida na solicitação de consolidação. A data efetiva da aprovação não foi informada nem verificada. O status do [QV01 v1.0](../questionarios/QV01-questionario-validacao.md) é **aprovado preliminarmente**, com aprovação definitiva pendente. A amostra, a distribuição, a janela de seis meses, as escalas, os critérios, os indicadores, a ferramenta, o pré-teste e a organização metodológica permanecem propostas.
+
+| Subatividade de PV01 | Status |
+|---|---|
+| Definir estratégia de validação | Questionário único aprovado |
+| Elaborar QV01 | Realizada |
+| Aprovação preliminar do QV01 | Realizada |
+| Consolidação documental | Realizada |
+| Revisão metodológica | Pendente |
+| Aprovação metodológica definitiva | Pendente |
+| Configuração do Google Forms | Pendente |
+| Verificação ética e institucional | Pendente |
+| Pré-teste | Pendente |
+| Ajustes após pré-teste | Pendente |
+| Aplicação definitiva | Pendente |
+| Coleta de respostas | Pendente |
+| Análise quantitativa | Pendente |
+| Análise qualitativa | Pendente |
+| Consolidação das evidências | Pendente |
+| Validação das necessidades | Pendente |
+
+A PV01 permanece aberta. NU01 a NU10 continuam com validação empírica pendente. NU11 a NU16 mantêm a validação relatada pelo responsável, com evidência verificável pendente. A Q19 prepara insumos para PV02, que segue aberta. [Auditoria e pendências](../questionarios/auditoria-QV01.md)
+
 ## Pesquisa comparativa na versão 1.3
 
 A pesquisa de soluções relacionadas foi atendida documentalmente. A confirmação de NU01 a NU10 com usuários, as evidências de NU11 a NU16, a priorização e a aprovação formal seguem pendentes. [Pesquisa comparativa](../analises/solucoes-relacionadas/pesquisa-solucoes-relacionadas.md) · [Auditoria](../analises/solucoes-relacionadas/auditoria-pesquisa.md)

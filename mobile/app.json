@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "APP-IHC",
+    "slug": "app-ihc",
+    "platforms": ["android", "ios"],
+    "ios": { "bundleIdentifier": "br.edu.uema.appihc" },
+    "android": { "package": "br.edu.uema.appihc" },
+    "plugins": ["expo-secure-store"]
+  }
+}

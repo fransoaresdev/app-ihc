@@ -22,7 +22,7 @@ O escopo exclui controle e consulta de notas, presença e frequência, integraç
 
 | Etapa | Status |
 |---|---|
-| [01 — Levantamento de necessidades](01-levantamento-necessidades/) | 16 necessidades catalogadas. NU01 a NU10 revisadas com o responsável. Validação de NU11 a NU16 relatada. Pesquisa comparativa atendida documentalmente. Evidências empíricas, priorização e aprovação formal pendentes. |
+| [01 — Levantamento de necessidades](01-levantamento-necessidades/) | 16 necessidades catalogadas. NU01 a NU10 revisadas com o responsável. Validação de NU11 a NU16 relatada. Pesquisa comparativa atendida documentalmente. QV01 aprovado preliminarmente, com aplicação pendente. Evidências empíricas, priorização e aprovação formal pendentes. |
 | [02 — Definição do sistema](02-definicao-sistema/) | Documentação consolidada — aguardando aprovação formal. |
 | [03 — Especificação de requisitos](03-requisitos/) | Aguardando autorização para início. |
 | [04 — Experiência do usuário](04-experiencia-usuario/) | Pendente. |
@@ -34,15 +34,15 @@ O escopo exclui controle e consulta de notas, presença e frequência, integraç
 | [10 — Prototipação de alta fidelidade](10-prototipo-alta-fidelidade/) | Pendente. |
 | [11 — Documentação final](11-documentacao-final/) | Pendente. |
 
-- [DOC-01 v1.3 Levantamento de Necessidades](01-levantamento-necessidades/DOC-01-levantamento-necessidades.md)
+- [DOC-01 v1.4 Levantamento de Necessidades](01-levantamento-necessidades/DOC-01-levantamento-necessidades.md)
 - [Revisão de NU01 a NU10](01-levantamento-necessidades/analises/revisao-necessidades-NU01-NU10.md)
 - [Plano preliminar de validação com usuários](01-levantamento-necessidades/validacoes/plano-validacao-usuarios.md)
-- [DOC-02 v1.1 Documento de Visão do Produto](02-definicao-sistema/documento-visao/DOC-02-visao-produto.md)
+- [DOC-02 v1.2 Documento de Visão do Produto](02-definicao-sistema/documento-visao/DOC-02-visao-produto.md)
 - [Pendências de validação da Etapa 02](02-definicao-sistema/validacoes/pendencias.md)
 - [Checklist do projeto](referencias/checklist-projeto-ihc.md)
 - [Histórico de alterações](CHANGELOG.md)
 
-As próximas ações são validar as necessidades com usuários, registrar evidências, formalizar a priorização e submeter o DOC-01 e o DOC-02 à aprovação. A especificação de requisitos aguarda autorização expressa do responsável.
+A próxima atividade é revisar metodologicamente o QV01 e preparar o pré-teste. Aplicação, coleta, análise, validação, priorização e aprovações formais seguem pendentes. A especificação de requisitos aguarda autorização expressa do responsável.
 
 ## Pesquisa de soluções relacionadas
 
@@ -52,6 +52,14 @@ A atividade foi atendida documentalmente. SIGUEMA Acadêmico, Moodle, Canvas LMS
 - [Matriz e justificativas das 80 relações](01-levantamento-necessidades/analises/solucoes-relacionadas/matriz-comparativa-necessidades.md)
 - [Fontes e bibliografia](01-levantamento-necessidades/analises/solucoes-relacionadas/registro-fontes-e-evidencias.md)
 - [Auditoria e pendências](01-levantamento-necessidades/analises/solucoes-relacionadas/auditoria-pesquisa.md)
+
+## Instrumento de validação QV01
+
+O QV01 v1.0 foi elaborado e aprovado preliminarmente como questionário único para alunos e professores. A PV01 permanece aberta. A evidência de campo depende de aplicação, coleta e análise ainda pendentes.
+
+- [Questionário](01-levantamento-necessidades/questionarios/QV01-questionario-validacao.md) · [Registro de aprovação preliminar](01-levantamento-necessidades/validacoes/registro-validacao.md#preparação-do-qv01-e-aprovação-preliminar)
+- [Metodologia](01-levantamento-necessidades/questionarios/metodologia-validacao.md) · [Rastreabilidade](01-levantamento-necessidades/questionarios/matriz-rastreabilidade-questionario.md) · [Revisão metodológica](01-levantamento-necessidades/questionarios/revisao-metodologica-QV01.md)
+- [Pré-teste, formulário e aplicação](01-levantamento-necessidades/questionarios/protocolo-aplicacao-qv01.md) · [Modelos e dicionário](01-levantamento-necessidades/questionarios/modelos-e-dados-qv01.md) · [Auditoria](01-levantamento-necessidades/questionarios/auditoria-QV01.md)
 
 ## Equipe
 

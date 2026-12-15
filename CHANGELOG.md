@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 10/12/2026 · DOC-01 v1.4 · DOC-02 v1.2 · QV01 v1.0
+
+- Consolidado o QV01 como questionário único, com aprovação preliminar, 31 itens de frequência, 16 de importância, uma pergunta de prioridade e cinco perguntas qualitativas.
+- Documentados rastreabilidade, cobertura das dificuldades, critérios de análise, revisão metodológica, pré-teste, configuração proposta do Google Forms, aplicação, modelos e proteção dos dados.
+- Atualizadas as referências na documentação e o acompanhamento de PV01 e PV02. Ambas permanecem abertas.
+
 ## 10/12/2026 · DOC-01 v1.3 · DOC-02 v1.1
 
 - Incorporada a pesquisa de SIGUEMA Acadêmico, Moodle, Canvas LMS, Google Classroom e Microsoft Teams for Education, com 80 classificações justificadas para as 16 necessidades.

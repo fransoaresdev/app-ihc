@@ -1,0 +1,25 @@
+{
+  "name": "ihc-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.ts",
+    "migrate": "node --env-file=.env migrate.ts",
+    "seed": "node --env-file=.env seed.ts",
+    "test": "node --env-file=.env --test integration.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mysql2": "^3.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/express": "^5",
+    "typescript": "~5.9.2",
+    "eslint": "^9",
+    "typescript-eslint": "^8",
+    "prettier": "^3"
+  }
+}

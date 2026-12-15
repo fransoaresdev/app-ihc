@@ -1,6 +1,6 @@
 # DOC-01 Levantamento de Necessidades
 
-**Versão 1.3 · 10/12/2026 · Etapa 01 em andamento**
+**Versão 1.4 · 10/12/2026 · Etapa 01 em andamento**
 
 O APP-IHC é um projeto acadêmico de Interação Humano-Computador do PECS/UEMA. O ambiente mobile colaborativo apoia alunos e professores no acesso, na organização e no compartilhamento de materiais acadêmicos, no acompanhamento de atividades e na comunicação. Sua função é complementar ao SIGUEMA.
 
@@ -61,6 +61,19 @@ As fontes oficiais documentam organização de materiais, tarefas e comunicaçã
 - [Fontes e referências bibliográficas](analises/solucoes-relacionadas/registro-fontes-e-evidencias.md)
 - [Auditoria documental](analises/solucoes-relacionadas/auditoria-pesquisa.md)
 
+## Preparação da validação com usuários
+
+O QV01 v1.0 prepara a PV01 e a produção de evidências sobre NU01 a NU16. O responsável selecionou um questionário único com as mesmas perguntas para alunos e professores da pós-graduação da UEMA e concedeu aprovação preliminar. A data dessa aprovação ainda não foi verificada.
+
+A proposta exploratória combina descrição quantitativa e análise categorial de relatos em uma amostra não probabilística inicial de 25 pessoas. São 12 seções, 24 perguntas principais, 31 itens de frequência, 16 itens de importância e cinco perguntas abertas. As escalas candidatas têm cinco pontos e opção N/A. A prioridade relativa de Q19 contribui para uma futura decisão formal. A análise considera a suficiência das bases, as diferenças entre perfis e os limites de autorrelato, amostragem e medição técnica.
+
+A revisão metodológica, a verificação institucional e ética, o pré-teste e a aplicação planejada no Google Forms estão pendentes. Coleta, análise e validação aguardam execução. As evidências serão tratadas com acesso restrito à base original e divulgação agregada. PV01, PV02 e as aprovações formais permanecem abertas.
+
+- [QV01 v1.0](questionarios/QV01-questionario-validacao.md)
+- [Metodologia e critérios candidatos](questionarios/metodologia-validacao.md) · [Rastreabilidade e lacunas](questionarios/matriz-rastreabilidade-questionario.md)
+- [Revisão metodológica proposta](questionarios/revisao-metodologica-QV01.md) · [Protocolo de pré-teste, aplicação e governança](questionarios/protocolo-aplicacao-qv01.md)
+- [Modelos e dicionário de dados](questionarios/modelos-e-dados-qv01.md) · [Auditoria da consolidação](questionarios/auditoria-QV01.md)
+
 ## Premissas e delimitações
 
 - O público-alvo é formado por alunos e professores da pós-graduação da UEMA. O contexto de uso é mobile e predominantemente online.
@@ -72,7 +85,7 @@ As fontes oficiais documentam organização de materiais, tarefas e comunicaçã
 
 ## Próximas ações
 
-Refinar e aprovar o [plano de validação com usuários](validacoes/plano-validacao-usuarios.md), coletar e registrar evidências e formalizar a priorização e a aprovação do DOC-01. Submeter o DOC-02 à revisão e aprovação. A especificação de requisitos depende de autorização expressa.
+Revisar metodologicamente o QV01 e preparar o pré-teste conforme o [plano de validação com usuários](validacoes/plano-validacao-usuarios.md), coletar e registrar evidências e formalizar a priorização e a aprovação do DOC-01. Submeter o DOC-02 à revisão e aprovação. A especificação de requisitos depende de autorização expressa.
 
 ## Referências documentais
 
@@ -89,3 +102,4 @@ Refinar e aprovar o [plano de validação com usuários](validacoes/plano-valida
 | 1.1 | 09/12/2026 | Incorporação de NU11 a NU16 e registro da validação pelos usuários. Consolidação das 16 necessidades, classificação por categorias, atualização da rastreabilidade e revisão da premissa de conectividade. Preservação do papel complementar ao SIGUEMA, das exclusões de notas e frequência e da entrega limitada à prototipação. |
 | 1.2 | 09/12/2026 | Consolidação da revisão de NU01 a NU10, classificação das evidências, detalhamento das necessidades, atualização da rastreabilidade, registro de questões preliminares e plano de validação. A versão qualifica a validação de NU11 a NU16 como relato do responsável, preservando o histórico da v1.1. |
 | 1.3 | 10/12/2026 | Inclusão da pesquisa de cinco soluções, matriz de evidências, fundamentação complementar de IHC e oportunidades candidatas. |
+| 1.4 | 10/12/2026 | Consolidação do QV01 v1.0, sua aprovação preliminar, rastreabilidade, metodologia proposta e preparação de PV01. |
