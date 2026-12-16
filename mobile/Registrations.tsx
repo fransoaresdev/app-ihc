@@ -8,7 +8,7 @@ import {
   EmptyState,
   Heading,
   Info,
-  Notice,
+  TransientNotice,
   useTask,
 } from "./ui";
 
@@ -23,7 +23,7 @@ type Decision = "student" | "teacher" | "refuse";
 export function Registrations({ session }: { session: Session }) {
   const [items, setItems] = useState<Registration[]>();
   const [message, setMessage] = useState("");
-  const { run, busy, status } = useTask();
+  const { run, busy, status } = useTask({ initialLoading: true });
 
   useEffect(() => {
     run(async () => setItems(await api("/registrations", session)));
@@ -45,16 +45,8 @@ export function Registrations({ session }: { session: Session }) {
   return (
     <>
       <Heading>Cadastros pendentes</Heading>
-      <Button
-        light
-        title="Atualizar"
-        disabled={busy}
-        onPress={() =>
-          run(async () => setItems(await api("/registrations", session)))
-        }
-      />
       {status}
-      {!!message && <Notice tone="success">{message}</Notice>}
+      <TransientNotice message={message} tone="success" />
       {!busy && !status && items?.length === 0 && (
         <EmptyState>Nenhum cadastro pendente.</EmptyState>
       )}

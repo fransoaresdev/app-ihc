@@ -190,8 +190,35 @@ test("Integração com MySQL em banco exclusivo de teste", async (t) => {
     assert.equal(await call(s, file + m.storageKey), "texto");
     assert.deepEqual(await call(s, "/classes/2/materials?q=leit"), []);
     await call(s, "/classes/2/download?key=" + m.storageKey, undefined, 403);
-    assert.equal((await call(s, base + "notices"))[0].material, m.id);
+    const [notice] = await call(s, base + "notices");
+    assert.equal(notice.material, m.id);
+    assert.equal(notice.isRead, 0);
     assert.deepEqual(await call(s, "/classes/2/notices"), []);
+    const summary = "/classes?notices=1";
+    const counts = async (token: string) =>
+      (await call(token, summary)).map(
+        (item: { id: number; noticeCount: number; unreadCount: number }) => [
+          item.id,
+          item.noticeCount,
+          item.unreadCount,
+        ],
+      );
+    assert.deepEqual(await counts(s), [
+      [1, 1, 1],
+      [2, 0, 0],
+    ]);
+    assert.deepEqual(await counts(v), [[1, 1, 1]]);
+    assert.deepEqual(await counts(a), []);
+    await call(s, "/classes/2/notices", { noticeId: notice.id }, 404);
+    await call(v, "/classes/2/notices", { noticeId: notice.id }, 403);
+    await call(s, base + "notices", { noticeId: notice.id });
+    await call(s, base + "notices", { noticeId: notice.id });
+    assert.deepEqual(await counts(s), [
+      [1, 1, 0],
+      [2, 0, 0],
+    ]);
+    assert.deepEqual(await counts(v), [[1, 1, 1]]);
+    assert.equal((await call(s, base + "notices"))[0].isRead, 1);
   });
   await t.test(
     "RN06 • concorrência, repetição, falha e conferência",

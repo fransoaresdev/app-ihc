@@ -1,6 +1,7 @@
-import React, { useState, type ReactNode } from "react";
-import { ArrowLeft, Search, X } from "lucide-react-native";
+import React, { useContext, useState, type ReactNode } from "react";
+import { ArrowLeft, Search, UserRound, X } from "lucide-react-native";
 import {
+  Image,
   Keyboard,
   Pressable,
   ScrollView,
@@ -12,6 +13,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { colors, radii, sizes, spacing, typography } from "./theme";
 import { Button, Input } from "./ui";
+
+import { MotionView, NavigationMotion, type Transition } from "./motion";
 
 type SearchOptions = {
   label: string;
@@ -27,15 +30,65 @@ export type ScreenHeaderProps = {
   title: string;
   onBack?: () => void;
   context?: ReactNode;
+  authenticated?: boolean;
+  transition?: Transition;
 };
+
+export function HeaderIdentity({
+  name,
+  openAccount,
+}: {
+  name?: string;
+  openAccount: () => void;
+}) {
+  const firstName = name?.trim().split(/\s+/, 1)[0] || "Usuário";
+  return (
+    <SafeAreaView edges={["top"]} style={styles.header}>
+      <View style={[styles.headerRow, styles.identityRow]}>
+        <View style={styles.brand}>
+          <Image
+            accessible={false}
+            source={require("./assets/images/icon.png")}
+            style={styles.brandIcon}
+            resizeMode="contain"
+          />
+          <Text style={styles.identityText}>APP-IHC</Text>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={firstName + ", Minha conta"}
+          hitSlop={spacing.sm}
+          onPress={openAccount}
+          style={styles.identity}
+        >
+          <Text
+            numberOfLines={1}
+            ellipsizeMode="tail"
+            style={[styles.identityText, styles.firstName]}
+          >
+            {firstName}
+          </Text>
+          <UserRound
+            accessible={false}
+            size={sizes.icon}
+            color={colors.onHeader}
+          />
+        </Pressable>
+      </View>
+    </SafeAreaView>
+  );
+}
 
 export function InternalScreen({
   title,
   onBack,
   context,
+  authenticated = false,
+  transition,
   search,
   children,
 }: ScreenHeaderProps & { search?: SearchOptions; children: ReactNode }) {
+  const navigation = useContext(NavigationMotion);
   const [expanded, setExpanded] = useState(false);
   const SearchIcon = expanded ? X : Search;
 
@@ -52,8 +105,8 @@ export function InternalScreen({
   return (
     <View style={styles.screen}>
       <StatusBar barStyle="light-content" />
-      <SafeAreaView edges={["top"]} style={styles.header}>
-        <View style={styles.headerRow}>
+      <SafeAreaView edges={authenticated ? [] : ["top"]} style={styles.header}>
+        <View style={[styles.headerRow, styles.navigationRow]}>
           {onBack && (
             <Pressable
               accessibilityRole="button"
@@ -64,9 +117,11 @@ export function InternalScreen({
               <ArrowLeft size={sizes.icon} color={colors.onHeader} />
             </Pressable>
           )}
-          <Text accessibilityRole="header" style={styles.title}>
-            {title}
-          </Text>
+          <MotionView transition="fade" style={styles.title}>
+            <Text accessibilityRole="header" style={styles.titleText}>
+              {title}
+            </Text>
+          </MotionView>
           {search && (
             <Pressable
               accessibilityRole="button"
@@ -81,7 +136,7 @@ export function InternalScreen({
         </View>
       </SafeAreaView>
       {expanded && search && (
-        <View style={styles.searchPanel}>
+        <MotionView transition="filter" style={styles.searchPanel}>
           <Input
             autoFocus
             label={search.label}
@@ -98,17 +153,25 @@ export function InternalScreen({
               disabled={search.busy}
             />
           )}
-        </View>
+        </MotionView>
       )}
-      {context && <View style={styles.context}>{context}</View>}
-      <ScrollView
-        style={styles.screen}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
-        contentContainerStyle={styles.content}
-      >
-        {children}
-      </ScrollView>
+      {context && (
+        <MotionView transition="fade" style={styles.context}>
+          {context}
+        </MotionView>
+      )}
+      <View style={styles.viewport}>
+        <MotionView transition={transition ?? navigation} style={styles.screen}>
+          <ScrollView
+            style={styles.screen}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
+            contentContainerStyle={styles.content}
+          >
+            {children}
+          </ScrollView>
+        </MotionView>
+      </View>
     </View>
   );
 }
@@ -119,6 +182,7 @@ function iconButtonStyle({ pressed }: { pressed: boolean }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  viewport: { flex: 1, overflow: "hidden" },
   header: { backgroundColor: colors.header },
   headerRow: {
     width: "100%",
@@ -126,14 +190,38 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     flexDirection: "row",
     alignItems: "center",
-    minHeight: sizes.headerAction,
     gap: spacing.xs,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
   },
+  identityRow: {
+    justifyContent: "space-between",
+    paddingHorizontal: spacing.xl,
+    gap: spacing.md,
+  },
+  brand: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    flexShrink: 0,
+  },
+  brandIcon: {
+    width: sizes.headerBrand,
+    height: sizes.headerBrand,
+    borderRadius: radii.base,
+  },
+  identity: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    flexShrink: 1,
+    minWidth: 0,
+  },
+  identityText: { ...typography.label, color: colors.onHeader },
+  firstName: { flexShrink: 1 },
+  navigationRow: { minHeight: sizes.headerAction },
+  titleText: { ...typography.heading, color: colors.onHeader },
   title: {
-    ...typography.heading,
-    color: colors.onHeader,
     flex: 1,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,

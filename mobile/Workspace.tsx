@@ -9,10 +9,14 @@ import {
   FilePlus2,
 } from "lucide-react-native";
 import { colors, spacing } from "./theme";
-import React, { useState, useEffect } from "react";
+import React, {
+  useState,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+} from "react";
 import {
   BackHandler,
-  Alert,
   View,
   StyleSheet,
   useWindowDimensions,
@@ -26,6 +30,7 @@ import {
   Badge,
   Button,
   Caption,
+  ConfirmDialog,
   Card,
   EmptyState,
   Heading,
@@ -37,6 +42,9 @@ import {
 } from "./ui";
 import { download, localMaterial, Reader } from "./Saved";
 import { InternalScreen, type ScreenHeaderProps } from "./InternalScreen";
+import { type Transition } from "./motion";
+export type WorkspaceHandle = { openMaterials: () => void };
+
 type Props = { course: Course; session: Session };
 type Activity = {
   id: number;
@@ -68,6 +76,12 @@ type Message = {
   name: string;
   sent: string;
   created: string;
+};
+type NoticeEntry = Pick<
+  Message,
+  "id" | "body" | "created" | "activity" | "material"
+> & {
+  isRead: number;
 };
 const menus = [
   "Materiais",
@@ -105,10 +119,12 @@ export function Workspace(
     context: React.ReactNode;
     initialNotices?: boolean;
     exit: () => void;
-    changeCourse: () => void;
+    ref: React.Ref<WorkspaceHandle>;
+    onMaterialsChange: (selected: boolean) => void;
   },
 ) {
-  const { session, course } = props;
+  const { session, course, ref, onMaterialsChange } = props;
+  const [transition, setTransition] = useState<Transition>("detail");
   const { width, fontScale } = useWindowDimensions();
   const twoColumns = width >= 360 && fontScale <= 1.3;
   const teacher = session.role === "teacher",
@@ -119,7 +135,30 @@ export function Workspace(
     [activity, choose] = useState<Activity>();
   const [day, setDay] = useState("");
   const [replacement, replace] = useState<Activity>();
+  function openMaterials() {
+    replace(undefined);
+    choose(undefined);
+    setTransition("service");
+    go("Materiais");
+  }
+
+  useImperativeHandle(ref, () => ({ openMaterials }), []);
+  useLayoutEffect(() => {
+    onMaterialsChange(page === "Materiais");
+  }, [onMaterialsChange, page]);
+
+  function openPage(next: Page) {
+    setTransition("service");
+    go(next);
+  }
+
+  function openActivity(next: Activity) {
+    setTransition("detail");
+    choose(next);
+  }
+
   function back() {
+    setTransition("back");
     if (replacement) {
       replace(undefined);
       choose(replacement);
@@ -140,11 +179,12 @@ export function Workspace(
     return (
       <InternalScreen
         key="services"
+        authenticated
+        transition={transition}
         title="Serviços da turma"
         context={props.context}
         onBack={back}
       >
-        <Button light title="Trocar turma" onPress={props.changeCourse} />
         {!!course.closed && (
           <Notice>Modo de consulta · Esta turma está encerrada.</Notice>
         )}
@@ -158,7 +198,7 @@ export function Workspace(
                   title={title}
                   detail={descriptions[offset + index]}
                   icon={icons[offset + index]}
-                  onPress={() => go(title)}
+                  onPress={() => openPage(title)}
                 />
               ))}
             </View>
@@ -173,7 +213,7 @@ export function Workspace(
                 icon={icons[i + 6]}
                 title={m}
                 light={i === 1}
-                onPress={() => go(m)}
+                onPress={() => openPage(m)}
               />
             ))}
           </>
@@ -185,6 +225,8 @@ export function Workspace(
     title: replacement ? "Substituir atividade" : activity?.title || page,
     onBack: back,
     context: props.context,
+    authenticated: true,
+    transition,
   };
 
   if (!activity && !page.startsWith("Publicar")) {
@@ -198,7 +240,7 @@ export function Workspace(
         setDay={setDay}
         page={page}
         base={base}
-        choose={choose}
+        choose={openActivity}
       />
     );
   }
@@ -217,7 +259,7 @@ export function Workspace(
           substitute={() => {
             replace(activity);
             choose(undefined);
-            go("Publicar atividade");
+            openPage("Publicar atividade");
           }}
         />
       ) : (
@@ -227,7 +269,7 @@ export function Workspace(
           original={replacement}
           done={() => {
             replace(undefined);
-            go(page === "Publicar material" ? "Materiais" : "Atividades");
+            openPage(page === "Publicar material" ? "Materiais" : "Atividades");
           }}
         />
       )}
@@ -259,9 +301,9 @@ function List({
     [allMaterials, setAllMaterials] = useState<Document[]>([]),
     [filteredMaterials, setFilteredMaterials] = useState<Document[]>([]),
     [versions, setVersions] = useState<Version[]>([]),
-    [news, setNews] = useState<Message[]>([]);
+    [news, setNews] = useState<NoticeEntry[]>([]);
   const materials = showFilteredMaterials ? filteredMaterials : allMaterials;
-  const { run, busy, status } = useTask();
+  const { run, busy, status } = useTask({ initialLoading: true });
   async function load(term = "") {
     if (page === "Materiais") {
       const list: Document[] = await api(
@@ -295,7 +337,15 @@ function List({
 
   const dayOf = (a: Activity) =>
     new Date(a.deadline).toLocaleDateString("pt-BR");
-  async function openNotice(n: Message) {
+  async function openNotice(n: NoticeEntry) {
+    if (!course.closed && !n.isRead) {
+      await api(base + "notices", session, { noticeId: n.id });
+      setNews((items) =>
+        items.map((entry) =>
+          entry.id === n.id ? { ...entry, isRead: 1 } : entry,
+        ),
+      );
+    }
     if (n.activity) {
       const list: Activity[] = await api(base + "activities", session);
       const target = list.find((a) => a.id === n.activity);
@@ -335,9 +385,6 @@ function List({
       {page === "Notificações" && (
         <Caption>Avisos da turma selecionada.</Caption>
       )}
-      {page !== "Materiais" && (
-        <Button light title="Atualizar" onPress={() => run(load)} />
-      )}
       {status}
 
       {!busy &&
@@ -348,10 +395,10 @@ function List({
         !versions.length && (
           <EmptyState>Nenhum registro encontrado.</EmptyState>
         )}
-      {materials.map((m) => {
+      {materials.map((m, index) => {
         const localUri = copies[m.storageKey];
         return (
-          <Card key={m.storageKey}>
+          <Card key={m.storageKey} enterIndex={index}>
             <Heading>{m.title}</Heading>
             <Info>{m.filename}</Info>
             {localUri ? (
@@ -382,12 +429,16 @@ function List({
           </Card>
         );
       })}
-      {news.map((n) => (
-        <Card key={n.id}>
+      {news.map((n, index) => (
+        <Card key={n.id} enterIndex={index}>
+          {!course.closed && !n.isRead && (
+            <Badge tone="warning">Não lido</Badge>
+          )}
           <Caption>{date(n.created)}</Caption>
           <Info>{n.body}</Info>
           <Button
             title="Abrir conteúdo"
+            disabled={busy}
             onPress={() => run(() => openNotice(n))}
           />
         </Card>
@@ -421,8 +472,8 @@ function List({
         ))}
       {activities
         .filter((a) => !calendar || dayOf(a) === day)
-        .map((a) => (
-          <Card key={a.id}>
+        .map((a, index) => (
+          <Card key={a.id} enterIndex={calendar ? undefined : index}>
             {calendar && <Heading>{date(a.deadline)}</Heading>}
             <Info>
               #{a.id} • {a.title}
@@ -488,6 +539,7 @@ function Publish({
     [details, setDetails] = useState(""),
     [deadline, setDeadline] = useState(""),
     [file, setFile] = useState<Upload>();
+  const [confirming, setConfirming] = useState(false);
   const { run, status, busy } = useTask();
   function publish() {
     run(async () => {
@@ -558,15 +610,17 @@ function Publish({
         title={
           original ? "Cancelar original e publicar substituta" : "Publicar"
         }
-        onPress={() =>
-          original
-            ? Alert.alert("Confirmar substituição?", original.title, [
-                { text: "Voltar" },
-                { text: "Confirmar", onPress: publish },
-              ])
-            : publish()
-        }
+        onPress={original ? () => setConfirming(true) : publish}
       />
+      {original && (
+        <ConfirmDialog
+          visible={confirming}
+          title="Confirmar substituição?"
+          message={original.title}
+          onDismiss={() => setConfirming(false)}
+          onConfirm={publish}
+        />
+      )}
     </Card>
   );
 }
@@ -701,7 +755,7 @@ function Discussion({
     [team, setTeam] = useState(""),
     [items, set] = useState<Message[]>([]),
     [body, edit] = useState("");
-  const { run, status, busy } = useTask();
+  const { run, status, busy } = useTask({ initialLoading: true });
   const base = "/classes/" + course.id + "/";
   const path = (name: string) =>
     base + "messages?activity=" + activity + (name ? "&team=" + enc(name) : "");
@@ -800,11 +854,6 @@ function Discussion({
           />
         </>
       )}
-      <Button
-        light
-        title="Atualizar discussão"
-        onPress={() => run(() => load(team))}
-      />
     </View>
   );
 }

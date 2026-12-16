@@ -39,6 +39,7 @@ export const radii = { base: 14, control: 18, card: 22, shell: 32, pill: 999 };
 export const sizes = {
   action: 44,
   headerAction: 48,
+  headerBrand: 28,
   field: 48,
   fieldInset: 14,
   textarea: 112,

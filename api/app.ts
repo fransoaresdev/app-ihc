@@ -4,6 +4,7 @@ import {
   apply,
   review,
   classes,
+  activeNoticeClasses,
   login,
   identify,
   hash,
@@ -72,7 +73,9 @@ route("post", "/logout", async ({ db, r }) => {
     hash(r.headers.authorization!.slice(7)),
   );
 });
-route("get", "/classes", ({ db, u }) => classes(db, u));
+route("get", "/classes", ({ db, u, r }) =>
+  r.query.notices === "1" ? activeNoticeClasses(db, u) : classes(db, u),
+);
 route("post", "/classes/:id/request", ({ db, u, id }) => apply(db, u, id));
 route("get", "/requests", async ({ db, u }) => {
   check(u.role === "admin");

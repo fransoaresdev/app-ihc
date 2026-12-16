@@ -55,6 +55,24 @@ export async function classes(db: DB, u: User) {
     u.id,
   );
 }
+export function activeNoticeClasses(db: DB, u: User) {
+  return rows(
+    db,
+    `SELECT c.*, 1 AS linked, COUNT(n.id) AS noticeCount,
+      COUNT(n.id)-COUNT(nr.noticeId) AS unreadCount
+    FROM classes c
+    LEFT JOIN members m ON m.classId=c.id AND m.student=?
+    LEFT JOIN notices n ON n.classId=c.id
+    LEFT JOIN notice_reads nr ON nr.noticeId=n.id AND nr.userId=?
+    WHERE c.closed=0 AND ((?='student' AND m.student IS NOT NULL) OR (?='teacher' AND c.teacher=?))
+    GROUP BY c.id ORDER BY c.semester DESC,c.id`,
+    u.id,
+    u.id,
+    u.role,
+    u.role,
+    u.id,
+  );
+}
 export async function scope(
   db: DB,
   u: User,

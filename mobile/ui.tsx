@@ -1,5 +1,9 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect, useLayoutEffect } from "react";
 import {
+  AccessibilityInfo,
+  Animated,
+  findNodeHandle,
+  Modal,
   Text,
   View,
   Pressable,
@@ -10,8 +14,10 @@ import {
   type StyleProp,
   type ViewStyle,
 } from "react-native";
-import { Eye, EyeOff } from "lucide-react-native";
+import { CircleCheck, Eye, EyeOff } from "lucide-react-native";
 import { colors, radii, shadows, sizes, spacing, typography } from "./theme";
+
+import { animate, motion, MotionView, useReducedMotion } from "./motion";
 
 type IconComponent = React.ComponentType<{ size: number; color: string }>;
 const tones = {
@@ -50,7 +56,19 @@ export function Heading({ children }: Children) {
 export function Card({
   children,
   style,
-}: Children & { style?: StyleProp<ViewStyle> }) {
+  enterIndex,
+}: Children & { style?: StyleProp<ViewStyle>; enterIndex?: number }) {
+  if (enterIndex !== undefined && enterIndex < motion.list.limit) {
+    return (
+      <MotionView
+        transition="card"
+        delay={enterIndex * motion.list.interval}
+        style={[styles.card, style]}
+      >
+        {children}
+      </MotionView>
+    );
+  }
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
@@ -68,17 +86,24 @@ export function Notice({
 }: Children & { tone?: Tone }) {
   const { color, backgroundColor } = tones[tone];
   return (
-    <View
-      style={[styles.notice, { backgroundColor }]}
-      accessibilityLiveRegion="polite"
-    >
-      <Text
-        accessibilityRole={tone === "danger" ? "alert" : undefined}
-        style={[typography.label, { color }]}
+    <MotionView transition="fade">
+      <View
+        style={[styles.notice, { backgroundColor }]}
+        accessibilityLiveRegion="polite"
       >
-        {children}
-      </Text>
-    </View>
+        {tone === "success" && (
+          <MotionView transition="dialog">
+            <CircleCheck accessible={false} size={sizes.icon} color={color} />
+          </MotionView>
+        )}
+        <Text
+          accessibilityRole={tone === "danger" ? "alert" : undefined}
+          style={[typography.label, styles.noticeText, { color }]}
+        >
+          {children}
+        </Text>
+      </View>
+    </MotionView>
   );
 }
 
@@ -87,6 +112,49 @@ export function EmptyState({ children }: Children) {
     <Card style={styles.empty}>
       <Caption>{children}</Caption>
     </Card>
+  );
+}
+
+export function TransientNotice({
+  message,
+  tone,
+}: {
+  message: string;
+  tone: Tone;
+}) {
+  const reduced = useReducedMotion();
+  const [previous, setPrevious] = useState(message);
+  const [opacity] = useState(() => new Animated.Value(motion.opacity.visible));
+  useLayoutEffect(() => {
+    if (message || reduced) {
+      setPrevious(message);
+      opacity.setValue(motion.opacity.visible);
+      return;
+    }
+    if (!previous) return;
+    const animation = animate(
+      opacity,
+      motion.opacity.hidden,
+      motion.duration.fast,
+      motion.easing.exit,
+    );
+    animation.start(({ finished }) => {
+      if (finished) setPrevious("");
+    });
+    return () => animation.stop();
+  }, [message, opacity, previous, reduced]);
+  const displayed = message || previous;
+  if (!displayed) return null;
+  return (
+    <Animated.View
+      style={{ opacity }}
+      accessibilityElementsHidden={!message}
+      importantForAccessibility={message ? "auto" : "no-hide-descendants"}
+    >
+      <Notice key={displayed} tone={tone}>
+        {displayed}
+      </Notice>
+    </Animated.View>
   );
 }
 
@@ -107,37 +175,57 @@ export function Button({
   busy?: boolean;
   disabled?: boolean;
 }) {
+  const reduced = useReducedMotion();
+  const [scale] = useState(() => new Animated.Value(motion.scale.normal));
+  useEffect(() => {
+    if (reduced || disabled || busy) scale.setValue(motion.scale.normal);
+    return () => scale.stopAnimation();
+  }, [scale, reduced, disabled, busy]);
+
+  function press(active: boolean) {
+    if (reduced) return;
+    animate(
+      scale,
+      active ? motion.scale.pressed : motion.scale.normal,
+      active ? motion.duration.instant : motion.duration.fast,
+    ).start();
+  }
+
   const color = destructive
     ? colors.destructiveForeground
     : light
       ? colors.primaryStrong
       : colors.primaryForeground;
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled: disabled || busy, busy }}
-      disabled={disabled || busy}
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.button,
-        light ? styles.secondaryButton : shadows.button,
-        destructive && styles.destructiveButton,
-        pressed &&
-          (light
-            ? styles.pressedLight
-            : destructive
-              ? styles.dimmed
-              : styles.pressedPrimary),
-        (disabled || busy) && styles.dimmed,
-      ]}
-    >
-      {busy ? (
-        <ActivityIndicator color={color} />
-      ) : (
-        Icon && <Icon size={sizes.icon} color={color} />
-      )}
-      <Text style={[styles.buttonLabel, { color }]}>{title}</Text>
-    </Pressable>
+    <Animated.View style={{ transform: [{ scale }] }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ disabled: disabled || busy, busy }}
+        disabled={disabled || busy}
+        onPress={onPress}
+        onPressIn={() => press(true)}
+        onPressOut={() => press(false)}
+        style={({ pressed }) => [
+          styles.button,
+          light ? styles.secondaryButton : shadows.button,
+          destructive && styles.destructiveButton,
+          pressed &&
+            (light
+              ? styles.pressedLight
+              : destructive
+                ? styles.pressedDestructive
+                : styles.pressedPrimary),
+          (disabled || busy) && styles.dimmed,
+        ]}
+      >
+        {busy ? (
+          <ActivityIndicator color={color} />
+        ) : (
+          Icon && <Icon size={sizes.icon} color={color} />
+        )}
+        <Text style={[styles.buttonLabel, { color }]}>{title}</Text>
+      </Pressable>
+    </Animated.View>
   );
 }
 
@@ -195,7 +283,7 @@ export function Input({
           </Pressable>
         )}
       </View>
-      {!!error && <Notice tone="danger">{error}</Notice>}
+      <TransientNotice message={error ?? ""} tone="danger" />
     </View>
   );
 }
@@ -254,6 +342,17 @@ export function SelectionButton({
   icon?: IconComponent;
   tab?: boolean;
 }) {
+  const reduced = useReducedMotion();
+  const [indicator] = useState(() => new Animated.Value(selected ? 1 : 0));
+  useEffect(() => {
+    if (reduced) {
+      indicator.setValue(selected ? 1 : 0);
+      return;
+    }
+    const animation = animate(indicator, selected ? 1 : 0, motion.duration.tab);
+    animation.start();
+    return () => animation.stop();
+  }, [indicator, reduced, selected]);
   const color = selected ? colors.primaryStrong : colors.mutedForeground;
   return (
     <Pressable
@@ -265,18 +364,47 @@ export function SelectionButton({
         (tab || Icon) && styles.fill,
         !tab && !Icon && styles.selectionOption,
         Icon && styles.navigationItem,
-        selected && (tab ? styles.tabActive : styles.navigationActive),
         pressed && styles.pressedLight,
       ]}
     >
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          StyleSheet.absoluteFillObject,
+          styles.selectionIndicator,
+          tab ? styles.tabActive : styles.navigationActive,
+          { opacity: indicator },
+        ]}
+      />
       {Icon && <Icon size={sizes.icon} color={color} />}
       <Text style={[typography.label, styles.center, { color }]}>{title}</Text>
     </Pressable>
   );
 }
 
-export function useTask({ inlineBusy = false }: { inlineBusy?: boolean } = {}) {
-  const [busy, setBusy] = useState(false);
+export function Skeleton() {
+  return (
+    <View
+      accessible
+      accessibilityLabel="Carregando conteúdo"
+      accessibilityLiveRegion="polite"
+      accessibilityState={{ busy: true }}
+    >
+      <Card>
+        <View style={styles.skeletonTitle} />
+        <View style={styles.skeletonLine} />
+        <Caption>Carregando…</Caption>
+      </Card>
+    </View>
+  );
+}
+
+export function useTask({
+  inlineBusy = false,
+  initialLoading = false,
+}: { inlineBusy?: boolean; initialLoading?: boolean } = {}) {
+  const [busy, setBusy] = useState(initialLoading);
+  const [loaded, setLoaded] = useState(!initialLoading);
   const [error, setError] = useState("");
   const lock = useRef(false);
   async function run(fn: () => Promise<void>) {
@@ -290,6 +418,7 @@ export function useTask({ inlineBusy = false }: { inlineBusy?: boolean } = {}) {
       setError(e instanceof Error ? e.message : "Tente novamente.");
     } finally {
       lock.current = false;
+      setLoaded(true);
       setBusy(false);
     }
   }
@@ -297,7 +426,9 @@ export function useTask({ inlineBusy = false }: { inlineBusy?: boolean } = {}) {
     run,
     busy,
     status: busy ? (
-      inlineBusy ? null : (
+      inlineBusy ? null : !loaded ? (
+        <Skeleton />
+      ) : (
         <View accessibilityLiveRegion="polite" style={styles.loading}>
           <ActivityIndicator color={colors.primary} />
           <Caption>Carregando…</Caption>
@@ -309,7 +440,153 @@ export function useTask({ inlineBusy = false }: { inlineBusy?: boolean } = {}) {
   };
 }
 
+export function ConfirmDialog({
+  visible,
+  title,
+  message,
+  onDismiss,
+  onConfirm,
+}: {
+  visible: boolean;
+  title: string;
+  message: string;
+  onDismiss: () => void;
+  onConfirm: () => void;
+}) {
+  const reduced = useReducedMotion();
+  const [shown, setShown] = useState(visible);
+  const [progress] = useState(() => new Animated.Value(motion.opacity.hidden));
+  const closing = useRef(false);
+  const heading = useRef<View>(null);
+  useLayoutEffect(() => {
+    if (visible) setShown(true);
+    if (reduced) {
+      progress.setValue(
+        visible ? motion.opacity.visible : motion.opacity.hidden,
+      );
+      if (!visible) setShown(false);
+      return;
+    }
+    if (!shown) return;
+    const animation = animate(
+      progress,
+      visible ? motion.opacity.visible : motion.opacity.hidden,
+      motion.duration.dialog,
+      visible ? motion.easing.enter : motion.easing.exit,
+    );
+    animation.start(({ finished }) => {
+      if (finished && !visible) setShown(false);
+    });
+    return () => animation.stop();
+  }, [progress, reduced, shown, visible]);
+
+  function dismiss(confirm = false) {
+    if (!visible || closing.current) return;
+    closing.current = true;
+    onDismiss();
+    if (confirm) onConfirm();
+  }
+
+  useEffect(() => {
+    if (visible) closing.current = false;
+  }, [visible]);
+  return (
+    <Modal
+      visible={shown}
+      transparent
+      animationType="none"
+      onRequestClose={() => dismiss()}
+      onShow={() => {
+        const target = findNodeHandle(heading.current);
+        if (target !== null) AccessibilityInfo.setAccessibilityFocus(target);
+      }}
+    >
+      <View style={styles.dialogLayout} accessibilityViewIsModal>
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFillObject,
+            styles.dialogBackdrop,
+            {
+              opacity: progress.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, motion.opacity.backdrop],
+              }),
+            },
+          ]}
+        />
+        <Animated.View
+          style={[
+            styles.dialog,
+            {
+              opacity: progress,
+              transform: [
+                {
+                  scale: progress.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [
+                      motion.scale.dialogInitial,
+                      motion.scale.normal,
+                    ],
+                  }),
+                },
+              ],
+            },
+          ]}
+        >
+          <Card>
+            <View
+              ref={heading}
+              accessible
+              accessibilityRole="header"
+              accessibilityLabel={title}
+            >
+              <Text style={styles.heading}>{title}</Text>
+            </View>
+            <Info>{message}</Info>
+            <Button
+              light
+              title="Voltar"
+              disabled={!visible}
+              onPress={() => dismiss()}
+            />
+            <Button
+              title="Confirmar"
+              disabled={!visible}
+              onPress={() => dismiss(true)}
+            />
+          </Card>
+        </Animated.View>
+      </View>
+    </Modal>
+  );
+}
+
 const styles = StyleSheet.create({
+  pressedDestructive: { opacity: motion.opacity.pressed },
+  selectionIndicator: { borderRadius: radii.base },
+  noticeText: { flexShrink: 1 },
+  skeletonTitle: {
+    height: spacing.md,
+    width: "45%",
+    backgroundColor: colors.muted,
+    borderRadius: radii.base,
+  },
+  skeletonLine: {
+    height: spacing.md,
+    width: "75%",
+    backgroundColor: colors.muted,
+    borderRadius: radii.base,
+  },
+  dialogLayout: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: spacing.xl,
+  },
+  dialogBackdrop: { backgroundColor: colors.foreground },
+  dialog: { width: "100%", maxWidth: sizes.content },
+
   foreground: { color: colors.foreground },
   center: { textAlign: "center" },
   badge: {
@@ -330,7 +607,13 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     borderWidth: 1,
   },
-  notice: { borderRadius: radii.base, padding: spacing.md },
+  notice: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    borderRadius: radii.base,
+    padding: spacing.md,
+  },
   empty: { borderStyle: "dashed", padding: spacing.xl, alignItems: "center" },
   button: {
     backgroundColor: colors.primary,

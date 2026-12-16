@@ -52,12 +52,42 @@ export async function academic(ctx: Context) {
       case "notices":
         return rows(
           db,
-          "SELECT * FROM notices WHERE classId=? ORDER BY id DESC",
+          `SELECT n.*, (nr.noticeId IS NOT NULL) AS isRead FROM notices n
+           LEFT JOIN notice_reads nr ON nr.noticeId=n.id AND nr.userId=?
+           WHERE n.classId=? ORDER BY n.id DESC`,
+          u.id,
           id,
         );
       case "download":
         return download(db, id, field(r.query.key, 36), teacher ? null : u.id);
     }
+  }
+  if (post && resource === "notices") {
+    const noticeId = r.body?.noticeId;
+    check(
+      Number.isSafeInteger(noticeId) && noticeId > 0,
+      400,
+      "Aviso inválido.",
+    );
+    check(
+      (
+        await rows(
+          db,
+          "SELECT id FROM notices WHERE id=? AND classId=?",
+          noticeId,
+          id,
+        )
+      ).length,
+      404,
+      "Aviso indisponível.",
+    );
+    await run(
+      db,
+      "INSERT INTO notice_reads(noticeId,userId) VALUES(?,?) ON DUPLICATE KEY UPDATE noticeId=noticeId",
+      noticeId,
+      u.id,
+    );
+    return;
   }
   if (post && resource === "materials") {
     check(teacher);

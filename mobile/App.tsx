@@ -9,10 +9,11 @@ import {
   Bell,
   BookOpenCheck,
   ClipboardCheck,
+  FolderOpen,
   UsersRound,
   UserRound,
 } from "lucide-react-native";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useContext } from "react";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import {
   ActivityIndicator,
@@ -41,11 +42,18 @@ import {
   SelectionButton,
   useTask,
 } from "./ui";
-import { Workspace } from "./Workspace";
+import { Workspace, type WorkspaceHandle } from "./Workspace";
 import { Saved } from "./Saved";
 import { Recover, Register } from "./AuthForms";
 import { Registrations } from "./Registrations";
-import { InternalScreen } from "./InternalScreen";
+import { HeaderIdentity, InternalScreen } from "./InternalScreen";
+
+import {
+  MotionProvider,
+  MotionView,
+  NavigationMotion,
+  type Transition,
+} from "./motion";
 
 const roles = {
   student: "Aluno",
@@ -66,13 +74,34 @@ export default function App() {
   const [session, setSession] = useState<Session>();
   const [course, select] = useState<Course>();
   const logout = useTask();
+  const workspace = useRef<WorkspaceHandle>(null);
+  const [materialsSelected, setMaterialsSelected] = useState(false);
+  const [navigation, setNavigation] = useState<Transition>("startup");
+  const [sessionReady, setSessionReady] = useState(false);
+  const [query, search] = useState("");
+  const [previous, setPrevious] = useState(false);
 
   useEffect(() => {
-    const s = Secure.getItem("session");
-    if (s) setSession(JSON.parse(s));
+    let active = true;
+    Secure.getItemAsync("session")
+      .then((stored) => {
+        if (active && stored) setSession(JSON.parse(stored));
+      })
+      .catch(() => {
+        // An unavailable local session falls back to login.
+      })
+      .finally(() => {
+        if (active) setSessionReady(true);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   function navigate(next: Destination) {
+    setNavigation(next === "home" && course ? "home" : "tab");
+    if (next !== destination || course) search("");
+    setMaterialsSelected(false);
     select(undefined);
     setHistory((current) => {
       const index = current.indexOf(next);
@@ -81,6 +110,7 @@ export default function App() {
   }
 
   function back() {
+    setNavigation("back");
     setHistory((current) =>
       current.length > 1 ? current.slice(0, -1) : current,
     );
@@ -98,154 +128,199 @@ export default function App() {
   }, [course, canGoBack]);
 
   const onBack = canGoBack ? back : undefined;
+  const sessionName = session?.name?.trim();
   const homeTitle =
     session?.role === "admin"
       ? "Solicitações de acesso"
       : session?.role === "teacher"
         ? "Minhas turmas"
-        : "Olá, " + session?.name;
+        : sessionName
+          ? "Olá, " + sessionName
+          : "Minhas turmas";
+
+  function renderNavigation(role: Session["role"]) {
+    const materialsActive = course
+      ? materialsSelected
+      : destination === "saved";
+    function openMaterials() {
+      if (course) workspace.current?.openMaterials();
+      else navigate("saved");
+    }
+    return (
+      <View style={styles.navigation}>
+        <View style={styles.navigationContent}>
+          <SelectionButton
+            selected={destination === "home" && !materialsActive}
+            icon={role === "admin" ? ClipboardCheck : BookOpenCheck}
+            title={role === "admin" ? "Pedidos" : "Turmas"}
+            onPress={() => navigate("home")}
+          />
+          {role === "admin" && (
+            <SelectionButton
+              selected={destination === "registrations"}
+              icon={UsersRound}
+              title="Cadastros"
+              onPress={() => navigate("registrations")}
+            />
+          )}
+          {role !== "admin" && (
+            <SelectionButton
+              selected={destination === "notices" && !materialsActive}
+              icon={Bell}
+              title="Avisos"
+              onPress={() => navigate("notices")}
+            />
+          )}
+          <SelectionButton
+            selected={materialsActive}
+            icon={FolderOpen}
+            title="Materiais"
+            onPress={openMaterials}
+          />
+        </View>
+      </View>
+    );
+  }
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView
-        edges={["left", "right", "bottom"]}
-        style={[styles.safe, !session && styles.loginSafe]}
-      >
-        {!fonts && !fontError ? (
-          <View style={styles.startup}>
-            <ActivityIndicator
-              accessibilityLabel="Carregando aplicativo"
-              color={colors.primary}
-            />
-          </View>
-        ) : (
-          <KeyboardAvoidingView
-            style={styles.flex}
-            behavior={Platform.OS === "ios" ? "padding" : undefined}
+      <MotionProvider>
+        <NavigationMotion.Provider value={navigation}>
+          <SafeAreaView
+            edges={["left", "right", "bottom"]}
+            style={[styles.safe, !session && styles.loginSafe]}
           >
-            {!session ? (
-              <Login done={setSession} />
+            {(!fonts && !fontError) || !sessionReady ? (
+              <View style={styles.startup}>
+                <ActivityIndicator
+                  accessibilityLabel="Carregando aplicativo"
+                  color={colors.primary}
+                />
+              </View>
             ) : (
-              <>
-                {course ? (
-                  <Workspace
-                    key={course.id}
-                    changeCourse={() => navigate("home")}
-                    initialNotices={destination === "notices"}
-                    exit={() => select(undefined)}
-                    context={
-                      <ClassContext
-                        course={course}
-                        teacher={
-                          session.role === "teacher" ? session.name : undefined
-                        }
-                      />
-                    }
-                    course={course}
-                    session={session}
+              <KeyboardAvoidingView
+                style={styles.flex}
+                behavior={Platform.OS === "ios" ? "padding" : undefined}
+              >
+                {!session ? (
+                  <Login
+                    done={(next) => {
+                      setNavigation("signedIn");
+                      setSession(next);
+                    }}
                   />
-                ) : destination === "account" ? (
-                  <InternalScreen
-                    key="account"
-                    title="Minha conta"
-                    onBack={onBack}
-                  >
-                    <Card>
-                      <IconTile icon={UserRound} />
-                      <Heading>{session.name}</Heading>
-                      <Badge>{roles[session.role]}</Badge>
-                      {logout.status}
-                      <Button
-                        light
-                        title="Sair da conta"
-                        disabled={logout.busy}
-                        onPress={() =>
-                          logout.run(async () => {
-                            await Secure.deleteItemAsync("session");
-                            navigate("home");
-                            setSession(undefined);
-                            api("/logout", session, {}).catch(() => {});
-                          })
-                        }
-                      />
-                    </Card>
-                  </InternalScreen>
-                ) : destination === "saved" ? (
-                  <InternalScreen
-                    key="saved"
-                    title="Materiais salvos"
-                    onBack={onBack}
-                  >
-                    <Saved session={session} />
-                  </InternalScreen>
-                ) : session.role === "admin" &&
-                  destination === "registrations" ? (
-                  <InternalScreen
-                    key="registrations"
-                    title="Validação de cadastros"
-                    onBack={onBack}
-                  >
-                    <Registrations session={session} />
-                  </InternalScreen>
                 ) : (
-                  <Courses
-                    key={destination}
-                    title={destination === "notices" ? "Avisos" : homeTitle}
-                    onBack={onBack}
-                    session={session}
-                    select={select}
-                    notices={destination === "notices"}
-                    saved={() => navigate("saved")}
-                  />
+                  <>
+                    <HeaderIdentity
+                      name={session.name}
+                      openAccount={() => navigate("account")}
+                    />
+                    {course ? (
+                      <Workspace
+                        ref={workspace}
+                        key={course.id}
+                        initialNotices={destination === "notices"}
+                        exit={() => {
+                          setNavigation("back");
+                          setMaterialsSelected(false);
+                          select(undefined);
+                        }}
+                        context={
+                          <ClassContext
+                            course={course}
+                            teacher={
+                              session.role === "teacher"
+                                ? session.name
+                                : undefined
+                            }
+                          />
+                        }
+                        course={course}
+                        session={session}
+                        onMaterialsChange={setMaterialsSelected}
+                      />
+                    ) : destination === "account" ? (
+                      <InternalScreen
+                        authenticated
+                        key="account"
+                        title="Minha conta"
+                        onBack={onBack}
+                      >
+                        <Card>
+                          <IconTile icon={UserRound} />
+                          <Heading>{session.name}</Heading>
+                          <Badge>{roles[session.role]}</Badge>
+                          {logout.status}
+                          <Button
+                            light
+                            title="Sair da conta"
+                            disabled={logout.busy}
+                            onPress={() =>
+                              logout.run(async () => {
+                                await Secure.deleteItemAsync("session");
+                                navigate("home");
+                                setNavigation("fade");
+                                search("");
+                                setPrevious(false);
+                                setSession(undefined);
+                                api("/logout", session, {}).catch(() => {});
+                              })
+                            }
+                          />
+                        </Card>
+                      </InternalScreen>
+                    ) : destination === "saved" ? (
+                      <InternalScreen
+                        authenticated
+                        key="saved"
+                        title="Materiais salvos"
+                        onBack={onBack}
+                      >
+                        <Saved session={session} />
+                      </InternalScreen>
+                    ) : session.role === "admin" &&
+                      destination === "registrations" ? (
+                      <InternalScreen
+                        authenticated
+                        key="registrations"
+                        title="Validação de cadastros"
+                        onBack={onBack}
+                      >
+                        <Registrations session={session} />
+                      </InternalScreen>
+                    ) : (
+                      <Courses
+                        key={destination}
+                        title={destination === "notices" ? "Avisos" : homeTitle}
+                        onBack={onBack}
+                        session={session}
+                        select={(selected) => {
+                          search("");
+                          setNavigation("detail");
+                          select(selected);
+                        }}
+                        query={query}
+                        search={search}
+                        previous={previous}
+                        setPrevious={setPrevious}
+                        notices={destination === "notices"}
+                      />
+                    )}
+                    {renderNavigation(session.role)}
+                  </>
                 )}
-                <View style={styles.navigation}>
-                  <View style={styles.navigationContent}>
-                    <SelectionButton
-                      selected={
-                        destination === "home" || destination === "saved"
-                      }
-                      icon={
-                        session.role === "admin"
-                          ? ClipboardCheck
-                          : BookOpenCheck
-                      }
-                      title={session.role === "admin" ? "Pedidos" : "Turmas"}
-                      onPress={() => navigate("home")}
-                    />
-                    {session.role === "admin" && (
-                      <SelectionButton
-                        selected={destination === "registrations"}
-                        icon={UsersRound}
-                        title="Cadastros"
-                        onPress={() => navigate("registrations")}
-                      />
-                    )}
-                    {session.role !== "admin" && (
-                      <SelectionButton
-                        selected={destination === "notices"}
-                        icon={Bell}
-                        title="Avisos"
-                        onPress={() => navigate("notices")}
-                      />
-                    )}
-                    <SelectionButton
-                      selected={destination === "account"}
-                      icon={UserRound}
-                      title="Conta"
-                      onPress={() => navigate("account")}
-                    />
-                  </View>
-                </View>
-              </>
+              </KeyboardAvoidingView>
             )}
-          </KeyboardAvoidingView>
-        )}
-      </SafeAreaView>
+          </SafeAreaView>
+        </NavigationMotion.Provider>
+      </MotionProvider>
     </SafeAreaProvider>
   );
 }
 
 function Login({ done }: { done: (session: Session) => void }) {
+  const navigation = useContext(NavigationMotion);
+  const [returned, setReturned] = useState(false);
   const [screen, setScreen] = useState<"login" | "recover" | "register">(
     "login",
   );
@@ -255,6 +330,7 @@ function Login({ done }: { done: (session: Session) => void }) {
   useEffect(() => {
     const listener = BackHandler.addEventListener("hardwareBackPress", () => {
       if (screen === "login") return false;
+      setReturned(true);
       setScreen("login");
       return true;
     });
@@ -274,10 +350,14 @@ function Login({ done }: { done: (session: Session) => void }) {
   }
 
   if (screen !== "login") {
-    const backToLogin = () => setScreen("login");
+    const backToLogin = () => {
+      setReturned(true);
+      setScreen("login");
+    };
     return (
       <InternalScreen
         key={screen}
+        transition="service"
         title={
           screen === "recover"
             ? "Recuperação de senha"
@@ -296,93 +376,98 @@ function Login({ done }: { done: (session: Session) => void }) {
 
   return (
     <SafeAreaView edges={["top"]} style={styles.flex}>
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
-        contentContainerStyle={styles.loginScroll}
+      <MotionView
+        transition={returned ? "back" : navigation}
+        style={styles.flex}
       >
-        <View style={styles.loginShell}>
-          <View style={styles.hero}>
-            <View style={styles.brand}>
-              <BookOpenCheck
-                size={sizes.icon}
-                color={colors.primaryForeground}
-              />
-              <Text accessibilityRole="header" style={styles.brandTitle}>
-                APP-IHC
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+          contentContainerStyle={styles.loginScroll}
+        >
+          <View style={styles.loginShell}>
+            <View style={styles.hero}>
+              <View style={styles.brand}>
+                <BookOpenCheck
+                  size={sizes.icon}
+                  color={colors.primaryForeground}
+                />
+                <Text accessibilityRole="header" style={styles.brandTitle}>
+                  APP-IHC
+                </Text>
+              </View>
+              <Text style={styles.heroDetail}>
+                Materiais, atividades e conversas acadêmicas organizados no
+                contexto da sua turma.
               </Text>
             </View>
-            <Text style={styles.heroDetail}>
-              Materiais, atividades e conversas acadêmicas organizados no
-              contexto da sua turma.
-            </Text>
-          </View>
-          <View style={styles.loginBody}>
-            <Heading>Entrar com suas credenciais</Heading>
-            <Input
-              label="E-mail"
-              placeholder="voce@uema.br"
-              keyboardType="email-address"
-              autoComplete="email"
-              autoCapitalize="none"
-              value={email}
-              editable={!busy}
-              onChangeText={setEmail}
-            />
-            <Input
-              label="Senha"
-              placeholder="Digite sua senha"
-              autoComplete="current-password"
-              password
-              value={password}
-              editable={!busy}
-              onChangeText={setPassword}
-              returnKeyType="go"
-              onSubmitEditing={submit}
-            />
-            {status}
-            <View>
-              <Button title="Entrar" busy={busy} onPress={submit} />
-              <View style={styles.loginLinks}>
-                <Pressable
-                  accessibilityRole="link"
-                  disabled={busy}
-                  onPress={() => open("recover")}
-                  style={styles.loginLink}
-                >
-                  {({ pressed }) => (
-                    <Text
-                      style={[
-                        styles.loginLinkText,
-                        pressed && styles.loginLinkPressed,
-                      ]}
-                    >
-                      Esqueceu a senha
-                    </Text>
-                  )}
-                </Pressable>
-                <Pressable
-                  accessibilityRole="link"
-                  disabled={busy}
-                  onPress={() => open("register")}
-                  style={[styles.loginLink, styles.rightLink]}
-                >
-                  {({ pressed }) => (
-                    <Text
-                      style={[
-                        styles.loginLinkText,
-                        pressed && styles.loginLinkPressed,
-                      ]}
-                    >
-                      Não sou cadastrado
-                    </Text>
-                  )}
-                </Pressable>
+            <View style={styles.loginBody}>
+              <Heading>Entrar com suas credenciais</Heading>
+              <Input
+                label="E-mail"
+                placeholder="voce@uema.br"
+                keyboardType="email-address"
+                autoComplete="email"
+                autoCapitalize="none"
+                value={email}
+                editable={!busy}
+                onChangeText={setEmail}
+              />
+              <Input
+                label="Senha"
+                placeholder="Digite sua senha"
+                autoComplete="current-password"
+                password
+                value={password}
+                editable={!busy}
+                onChangeText={setPassword}
+                returnKeyType="go"
+                onSubmitEditing={submit}
+              />
+              {status}
+              <View>
+                <Button title="Entrar" busy={busy} onPress={submit} />
+                <View style={styles.loginLinks}>
+                  <Pressable
+                    accessibilityRole="link"
+                    disabled={busy}
+                    onPress={() => open("recover")}
+                    style={styles.loginLink}
+                  >
+                    {({ pressed }) => (
+                      <Text
+                        style={[
+                          styles.loginLinkText,
+                          pressed && styles.loginLinkPressed,
+                        ]}
+                      >
+                        Esqueceu a senha
+                      </Text>
+                    )}
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="link"
+                    disabled={busy}
+                    onPress={() => open("register")}
+                    style={[styles.loginLink, styles.rightLink]}
+                  >
+                    {({ pressed }) => (
+                      <Text
+                        style={[
+                          styles.loginLinkText,
+                          pressed && styles.loginLinkPressed,
+                        ]}
+                      >
+                        Não sou cadastrado
+                      </Text>
+                    )}
+                  </Pressable>
+                </View>
               </View>
             </View>
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </MotionView>
     </SafeAreaView>
   );
 }
@@ -415,41 +500,54 @@ function Courses({
   onBack,
   session,
   select,
-  saved,
   notices = false,
+  query,
+  search,
+  previous,
+  setPrevious,
 }: {
   title: string;
   onBack?: () => void;
   session: Session;
   select: (c: Course) => void;
-  saved: () => void;
   notices?: boolean;
+  query: string;
+  search: (value: string) => void;
+  previous: boolean;
+  setPrevious: (value: boolean) => void;
 }) {
   const admin = session.role === "admin";
-  const [items, set] = useState<(Course & { email: string })[]>([]);
-  const [query, search] = useState("");
-  const [previous, setPrevious] = useState(false);
-  const { run, status, busy } = useTask();
+  const [items, set] =
+    useState<
+      (Course & { email: string; noticeCount: number; unreadCount: number })[]
+    >();
+  const { run, status, busy } = useTask({ initialLoading: true });
 
   async function load() {
-    set(await api(admin ? "/requests" : "/classes", session));
+    set(
+      await api(
+        admin ? "/requests" : notices ? "/classes?notices=1" : "/classes",
+        session,
+      ),
+    );
   }
   useEffect(() => {
     run(load);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const filtered = items.filter(
+  const filtered = (items ?? []).filter(
     (c) =>
-      label(c).toLowerCase().includes(query.toLowerCase()) &&
+      (notices || label(c).toLowerCase().includes(query.toLowerCase())) &&
       (admin ||
         (!notices && !c.linked) ||
-        (!!c.linked && (notices || !!c.closed === previous))),
+        (!!c.linked && (notices ? !c.closed : !!c.closed === previous))),
   );
   const listed = filtered.filter((c) => admin || c.linked);
   const discoverable = admin ? [] : filtered.filter((c) => !c.linked);
 
   return (
     <InternalScreen
+      authenticated
       title={title}
       onBack={onBack}
       search={
@@ -480,90 +578,108 @@ function Courses({
               />
             ))}
           </View>
-          <Button light title="Materiais salvos" onPress={saved} />
         </>
       )}
-      <Heading>
-        {admin
-          ? "Pedidos dos estudantes"
-          : notices
-            ? "Filtrar por turma"
-            : previous
-              ? "Histórico de turmas"
-              : "Em andamento"}
-      </Heading>
-      <Button
-        light
-        title="Atualizar"
-        disabled={busy}
-        onPress={() => run(load)}
-      />
-      {status}
-      {!busy && !status && !listed.length && (
-        <EmptyState>
-          {admin ? "Nenhum pedido encontrado." : "Nenhuma turma encontrada."}
-        </EmptyState>
-      )}
-      {listed.map((c) =>
-        admin ? (
-          <Card key={c.id}>
-            <Badge tone="warning">Pendente</Badge>
-            <Heading>{c.subject}</Heading>
-            <Caption>
-              Turma {c.section} · {c.semester}
-            </Caption>
-            <Info>{c.email}</Info>
-            {["Aprovado", "Recusado"].map((s) => (
-              <Button
-                key={s}
-                destructive={s === "Recusado"}
-                title={s === "Aprovado" ? "Aprovar" : "Recusar"}
-                disabled={busy}
-                onPress={() =>
-                  run(async () => {
-                    await api("/requests/" + c.id, session, { status: s });
-                    await load();
-                  })
-                }
-              />
-            ))}
-          </Card>
-        ) : (
-          <ClassCard
-            key={c.id}
-            course={c}
-            teacher={session.role === "teacher" ? session.name : undefined}
-          >
-            <Button
-              title={notices ? "Ver avisos" : "Abrir serviços"}
-              onPress={() => select(c)}
-            />
-          </ClassCard>
-        ),
-      )}
-      {!!discoverable.length && (
-        <>
-          <Heading>Descobrir turmas</Heading>
-          <Caption>Solicite ingresso para acessar os serviços.</Caption>
-          {discoverable.map((c) => (
-            <ClassCard key={c.id} course={c}>
-              {c.status !== "Pendente" && !c.closed && (
+      <MotionView
+        transition="tab"
+        motionKey={previous}
+        style={styles.courseList}
+      >
+        <Heading>
+          {admin
+            ? "Pedidos dos estudantes"
+            : notices
+              ? "Turmas em andamento"
+              : previous
+                ? "Histórico de turmas"
+                : "Em andamento"}
+        </Heading>
+        {status}
+        {!busy && !status && !listed.length && (
+          <EmptyState>
+            {admin
+              ? "Nenhum pedido encontrado."
+              : notices
+                ? "Nenhuma turma em andamento."
+                : "Nenhuma turma encontrada."}
+          </EmptyState>
+        )}
+        {listed.map((c) =>
+          admin ? (
+            <Card key={c.id}>
+              <Badge tone="warning">Pendente</Badge>
+              <Heading>{c.subject}</Heading>
+              <Caption>
+                Turma {c.section} · {c.semester}
+              </Caption>
+              <Info>{c.email}</Info>
+              {["Aprovado", "Recusado"].map((s) => (
                 <Button
-                  light
-                  title="Solicitar acesso"
+                  key={s}
+                  destructive={s === "Recusado"}
+                  title={s === "Aprovado" ? "Aprovar" : "Recusar"}
                   disabled={busy}
                   onPress={() =>
                     run(async () => {
-                      await api("/classes/" + c.id + "/request", session, {});
+                      await api("/requests/" + c.id, session, { status: s });
                       await load();
                     })
                   }
                 />
-              )}
+              ))}
+            </Card>
+          ) : notices ? (
+            <Pressable
+              key={c.id}
+              accessibilityRole="button"
+              accessibilityHint="Abre os avisos desta turma"
+              onPress={() => select(c)}
+              style={({ pressed }) => pressed && styles.noticeCardPressed}
+            >
+              <Card style={styles.classCard}>
+                <Heading>{c.subject}</Heading>
+                <View style={styles.contextDetails}>
+                  <Caption>Total de avisos ({c.noticeCount ?? 0})</Caption>
+                  <Badge tone={c.unreadCount ? "warning" : "neutral"}>
+                    Não lidos ({c.unreadCount ?? 0})
+                  </Badge>
+                </View>
+              </Card>
+            </Pressable>
+          ) : (
+            <ClassCard
+              key={c.id}
+              course={c}
+              teacher={session.role === "teacher" ? session.name : undefined}
+            >
+              <Button title="Abrir serviços" onPress={() => select(c)} />
             </ClassCard>
-          ))}
-        </>
-      )}
+          ),
+        )}
+        {!!discoverable.length && (
+          <>
+            <Heading>Descobrir turmas</Heading>
+            <Caption>Solicite ingresso para acessar os serviços.</Caption>
+            {discoverable.map((c) => (
+              <ClassCard key={c.id} course={c}>
+                {c.status !== "Pendente" && !c.closed && (
+                  <Button
+                    light
+                    title="Solicitar acesso"
+                    disabled={busy}
+                    onPress={() =>
+                      run(async () => {
+                        await api("/classes/" + c.id + "/request", session, {});
+                        await load();
+                      })
+                    }
+                  />
+                )}
+              </ClassCard>
+            ))}
+          </>
+        )}
+      </MotionView>
     </InternalScreen>
   );
 }
@@ -685,5 +801,7 @@ const styles = StyleSheet.create({
     padding: spacing.xs,
     gap: spacing.xs,
   },
+  courseList: { gap: spacing.lg },
   classCard: { backgroundColor: colors.classCard },
+  noticeCardPressed: { opacity: 0.75 },
 });

@@ -91,7 +91,7 @@ export function Reader({ uri, name }: { uri: string; name: string }) {
 }
 export function Saved({ session }: { session: Session }) {
   const [items, set] = useState<Local[]>([]);
-  const { run, status, busy } = useTask();
+  const { run, status, busy } = useTask({ initialLoading: true });
   useEffect(() => {
     run(async () => set(await readSaved(session)));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
